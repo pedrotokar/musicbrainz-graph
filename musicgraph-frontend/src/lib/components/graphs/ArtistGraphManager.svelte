@@ -1,6 +1,5 @@
 <script lang="ts">
     //TODO: figure out how to sinalize that an API Error occured
-    //TODO: fix all the places where I use an edge ID
     //TODO: Change interaction registry from array to map
 
     //Svelte imports
@@ -23,6 +22,7 @@
     import Graph from '$lib/components/graphs/Graph.svelte';
 	import InteractionList from "../filters/InteractionList.svelte";
     import RelationshipFilter from "../filters/RelationshipFilter.svelte";
+    import DateFilter from "../filters/DateFilter.svelte";
     import ArtistSearch from "../ArtistSearch.svelte";
 
 
@@ -229,6 +229,39 @@
     //Filter state
     let activeFilters: FilterState = $state(initiateFilterState());
 
+    // Date filter state
+    let cutoffYear: number = $state(new Date().getFullYear());
+    let hideUndated: boolean = $state(false);
+
+    function getEdgeYear(edge: GraphEdge): number | null {
+        const rawDate = edge.parameters?.start_date || edge.parameters?.date;
+        if (!rawDate) return null;
+        const yearStr = String(rawDate).trim().slice(0, 4);
+        const parsed = parseInt(yearStr, 10);
+        return isNaN(parsed) ? null : parsed;
+    }
+
+    let minEdgeYear = $derived.by(() => {
+        let min: number | null = null;
+        for (const edge of edges) {
+            const y = getEdgeYear(edge);
+            if (y !== null && y > 1900) {
+                if (min === null || y < min) {
+                    min = y;
+                }
+            }
+        }
+        return min !== null ? Math.min(min, new Date().getFullYear()) : 1900;
+    });
+
+    function isEdgeWithinDateFilter(edge: GraphEdge, cutoff: number, hideWithoutDate: boolean): boolean {
+        const year = getEdgeYear(edge);
+        if (year === null || year <= 1900) {
+            return !hideWithoutDate;
+        }
+        return year <= cutoff;
+    }
+
     function initiateFilterState(){
         const initialState: FilterState = {};
         for (const [key, config] of Object.entries(relationshipData)) {
@@ -260,6 +293,8 @@
     }
 
     let filteredEdges: GraphEdge[] = $derived(edges.filter((edge) => {
+        if (!isEdgeWithinDateFilter(edge, cutoffYear, hideUndated)) return false;
+
         const edgeOwners = edgeOwnershipMap.get(getEdgeId(edge));
         if(edgeOwners){
             for(const [interactionId, direction] of edgeOwners){
@@ -334,6 +369,10 @@
     <div class="hud-overlay">
         <div class="hud-panel color-legend-filter">
             <RelationshipFilter activeFilters={activeFilters}/>
+        </div>
+
+        <div class="hud-panel date-filter-panel">
+            <DateFilter bind:cutoffYear bind:hideUndated minYear={minEdgeYear} />
         </div>
         
         <div class="hud-panel interaction-list">
@@ -435,6 +474,12 @@
 .color-legend-filter {
     top: 20px;
     left: 20px;
+}
+
+.date-filter-panel {
+    bottom: 20px;
+    right: 30px;
+    width: 320px;
 }
 
 .modal-backdrop {
