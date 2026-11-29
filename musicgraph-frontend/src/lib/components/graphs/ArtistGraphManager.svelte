@@ -279,6 +279,9 @@
             (interaction) => interaction.getId() == interactionId
         );
         const interactionLock = interaction?.shouldAlwaysShowEdge(edge);
+        if (interactionLock) return true;
+
+        if (!isEdgeWithinDateFilter(edge, cutoffYear, hideUndated)) return false;
 
         let filterLock;
         const filterStatus = activeFilters[edge.type];
@@ -289,12 +292,10 @@
             else if (direction == "backward") filterLock = filterStatus.showBackward;
         }
 
-        return filterLock || interactionLock;
+        return filterLock;
     }
 
     let filteredEdges: GraphEdge[] = $derived(edges.filter((edge) => {
-        if (!isEdgeWithinDateFilter(edge, cutoffYear, hideUndated)) return false;
-
         const edgeOwners = edgeOwnershipMap.get(getEdgeId(edge));
         if(edgeOwners){
             for(const [interactionId, direction] of edgeOwners){
