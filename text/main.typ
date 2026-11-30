@@ -1,0 +1,371 @@
+// Configurações do documento
+#let R = math.RR
+#let x = math.bold("x")
+#let Normal = math.op("Normal")
+#let Beta = math.op("Beta")
+#let Bernoulli = math.op("Bernoulli")
+#let tril = math.op("tril")
+#let ev = math.EE
+#let var = math.op("Var")
+#let cor = math.op("Cor")
+#let cov = math.op("Cov")
+
+#set document(title: "Estudo e visualização das colaborações da indústria músical como rede", author: "Pedro Santos Tokar")
+#set page(
+  paper: "a4",
+  margin: (top: 3cm, left: 3cm, right: 2cm, bottom: 2cm),
+)
+#set text(font: "Times New Roman", size: 12pt, lang: "pt", region: "br")
+#set par(justify: true, first-line-indent: 1.3cm)
+#set heading(numbering: "1.")
+
+// -------------------------------------------------------------------------
+// Capa
+// -------------------------------------------------------------------------
+#align(center)[
+  #text(size: 14pt, weight: "bold")[
+    Fundação Getulio Vargas \
+    Escola de Matemática Aplicada \
+    Curso de Graduação em Matemática Aplicada 
+  ]
+
+  #v(6cm)
+
+  #text(size: 16pt, weight: "bold")[
+    Estudo e visualização das colaborações \
+    da indústria musical como rede.
+  ]
+
+  #v(2cm)
+
+  #text(size: 14pt)[
+    por Pedro Santos Tokar 
+  ]
+
+  #v(1fr) // Empurra o texto abaixo para o fim da página
+
+  #text(size: 12pt)[
+    Rio de Janeiro - Brasil \
+    2026 
+  ]
+]
+
+#pagebreak()
+
+// -------------------------------------------------------------------------
+// Folha de rosto
+// -------------------------------------------------------------------------
+#align(center)[
+  #text(size: 14pt, weight: "bold")[
+    Fundação Getulio Vargas \ 
+    Escola de Matemática Aplicada \ 
+    Curso de Graduação em Matemática Aplicada 
+  ]
+
+  #v(3cm)
+
+  #text(size: 16pt, weight: "bold")[
+    Estudo e visualização das colaborações \
+    da indústria musical como rede.
+  ]
+]
+
+#v(3cm)
+
+#pad(left: 4cm, right: 0cm)[
+  #text(size: 12pt)[
+    "Declaro ser o único autor do presente projeto de monografia que
+    refere-se ao plano de trabalho a ser executado para continuidade
+    da monografia e ressalto que não recorri a qualquer forma de
+    colaboração ou auxílio de terceiros para realizá-lo a não ser nos
+    casos e para os fins autorizados pelo professor orientador." 
+  ]
+]
+
+#v(2cm)
+
+#align(center)[
+  #text(size: 14pt)[
+    \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+    
+    
+    Pedro Santos Tokar
+  ]
+
+  #v(1fr)
+
+  #text(size: 14pt)[
+
+    Orientador: Flávio Codeço Coelho
+  ]
+
+  #v(1fr)
+  
+  #text(size: 12pt)[
+    Rio de Janeiro - Brasil \ 
+    2026 // 
+  ]
+]
+
+#pagebreak()
+
+// -------------------------------------------------------------------------
+// Folha de aprovação
+// -------------------------------------------------------------------------
+#align(center)[
+  #text(size: 14pt, weight: "bold")[
+    Fundação Getulio Vargas \
+    Escola de Matemática Aplicada \ 
+    Curso de Graduação em Matemática Aplicada 
+  ]
+
+  #v(3cm)
+
+  #text(size: 16pt, weight: "bold")[
+    Estudo e visualização das colaborações \
+    da indústria musical como rede.
+  ]
+]
+
+#v(2cm)
+
+#pad(left: 4cm, right: 0cm)[
+  #text(size: 12pt)[
+    "Projeto de Monografia apresentado à Escola de Matemática
+    Aplicada como requisito parcial para continuidade ao trabalho de
+    monografia." // 
+  ]
+]
+
+#v(2cm)
+#align(center)[
+  #text(size: 12pt)[
+    ☐ Aprovado em \_\_\_\_ de \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ de \_\_\_\_\_\_\_\_\_ // 
+  
+    #v(1cm)
+  
+    Grau atribuído ao Projeto de Monografia: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ // 
+  
+    #v(2cm)
+  
+    Professor Orientador: Flávio Codeço Coelho \ // 
+    Escola de Matemática Aplicada \ // 
+    Fundação Getúlio Vargas // 
+  ]
+]
+#pagebreak()
+
+// -------------------------------------------------------------------------
+// Sumário
+// -------------------------------------------------------------------------
+#outline(title: "Sumário", depth: 3)//, indent: true)
+#pagebreak()
+
+// -------------------------------------------------------------------------
+// Elementos Textuais
+// -------------------------------------------------------------------------
+#set page(numbering: "1")
+#counter(page).update(3)
+
+= Introdução
+
+O termo "Indústria Musical" é usado para descrever e agrupar os vários
+indivíduos e entidades (incluindo artistas, produtores musicais, cantores e
+engenheiros de áudio) que trabalham na criação, produção, distribuição,
+desenvolvimento e divulgação da música. Esses indivíduos e organizações precisam
+se relacionar e colaborar uns com os outros para que o “produto final” da música seja
+efetivamente produzido e possa chegar ao consumidor final.
+
+As relações entre essas diversas entidades constituem uma estrutura de rede complexa, 
+cujo estudo se faz essencial para a compreensão sistêmica da área: o entendimento 
+de redes complexas não é alcançável simplesmente pelo estudo dos componentes isolados 
+e exige o mapeamento das relações e estudo de suas propriedades @barabasi2016network. Portanto, o 
+estudo da indústria músical como uma rede nos permite obter um entendimento melhor 
+de seu funcionamento e evolução. 
+
+//POSSÍVEL PONTO DE EXPANSÃO:
+// puxar exemplos de áreas de estudo (inclusive de estudo humano) que tiveram avanços devido a trabalhos que faziam o tratamento adequado de redes
+
+A compreensão de como produtores e corporações se posicionam e aproveitam
+de colaborações entre artistas estratégicos para alavancar as vendas e crescimento 
+do setor é um exemplo de investigação que se beneficia do entendimento e exploração 
+da indústria como uma rede. A análise de surgimento e crescimento de novos artistas
+ganha uma nova dimensão quando não apenas seus lançamentos, mas também suas 
+colaborações com os outros envolvidos da rede, são estudados. 
+
+//POSSÍVEL PONTO DE EXPANSÃO: puxar mais usos para um tratamento de rede, como ML de grafos, análise de gêneros, etc
+//ancas para maximizar o alcance e o crescimento comercial. Mais do que negócios, a topologia dessa rede atua como um registro histórico vivo da evolução cultural: a formação de clusters (comunidades) e o fluxo de arestas entre eles evidenciam como gêneros musicais nascem, se fundem e como o intercâmbio contínuo de ideias entre profissionais culmina na inovação e na criação de novas obras.
+//Por fim, o mapeamento e a modelagem formal dessas relações transcendem a análise descritiva do presente. Ao consolidar um grafo estruturado e bem fundamentado da indústria musical, este projeto atua como um habilitador técnico para futuras pesquisas. Ele prepara o terreno para aplicações avançadas de Machine Learning em Grafos (Graph ML), facilitando a criação de sistemas de recomendação sofisticados, a previsão de tendências ou a predição de futuras colaborações, consolidando o valor da análise de redes para a inteligência de dados na música.
+
+Dada a relevância de se estudar a indústria não apenas pela ótica de participantes 
+individuais, mas também pela ótica de suas relações, se faz necessária uma plataforma que
+permita explorar seus dados com visualizações e ferramentas que evidenciem relações acima 
+de atributos individuais. Uma plataforma com esse objetivo deve aplicar conceitos e técnicas 
+advindos da área da visualização da informação, cujo propósito é utilizar representações 
+visuais de dados abstratos para ampliar a cognição humana @mackinlay2011visualization.
+
+//IDEIA ALTERNATIVA - CASO SEJA NECESSÁRIO DEIXAR MAIOR
+// No entanto, a representação de redes complexas traz consigo o desafio de apresentar um grande volume de informações sem sobrecarregar o usuário ou criar emaranhados visuais ilegíveis. Para que essa plataforma seja verdadeiramente efetiva como uma ferramenta de exploração, seu desenvolvimento deve ser estritamente guiado por boas práticas e princípios de excelência gráfica. Segundo Edward Tufte, a excelência em representações gráficas consiste em comunicar ideias complexas com clareza, precisão e eficiência. A plataforma deve exibir os dados de forma a induzir o observador a focar na substância das informações — ou seja, nas interações e na dinâmica da indústria — em vez de se distrair com a metodologia ou com o próprio design da interface.
+
+Ao transformar dados brutos e abstratos relativos à indústria em marcas gráficas que
+aludam às suas conexões e propriedades estruturais de rede, uma ferramenta ideal transfere a 
+carga de processamento da informação para a visão humana. Por meio da disposição dos dados 
+de relações no espaço de uma forma eficiente, uma boa visualização reduz a necessidade de
+buscas mentais exaustivas e permite que agrupamentos e padrões de colaboração sejam percebidos
+facilmente pelo observador @mackinlay2011visualization. 
+
+Esse tipo de funcionalidade facilita a exploração do tema para
+pessoas interessadas em explorar melhor essa indústria, sejam elas:
+- Pesquisadoras que queiram validar hipóteses e realizar estudos;
+- Agentes que participam ativamente da indústria e desejam entender como se aproveitar de suas relações para se alavancar;
+- Entusiatas do universo músical que buscam entender mais sobre os artistas e músicas que ouvem, identificando suas principais colaborações.
+
+#pagebreak()
+
+= Objetivo Final
+
+O objetivo deste projeto é fornecer uma plataforma que permita realizar a visualização e
+exploração de bases de dados relativas a indústria músical com um foco na estrutura de rede
+dos dados. A plataforma é desenvolvida como uma aplicação web e sua principal funcionalidade
+é fornecer uma visualização interativa da estrutura da rede, representando entidades como nós
+de um grafo e suas relações como arestas. Devido à natureza complexa deste tipo de base de 
+dados, a plataforma conta com ferramentas de interatividade que permitem filtrar entidades,
+mover e manipular os elementos gráficos e evidênciar elementos específicos dentre os demais.
+
+#pagebreak()
+
+= Metodologia
+
+== Dados Utilizados
+
+A base de dados que representa a indústria músical utilizada para a realização do trabalho
+é proveniente do projeto MusicBrainz @musicbrainz. O projeto consiste em uma enciclopédia online e de
+código aberto de metadados musicais que visa ser a melhor fonte para dados desta natureza 
+e oferecer uma linguagem universal para identificar músicas, habilitando a comunicação de
+diferentes projetos relacionados ao tema.
+
+Os dados do projeto, assim como a Wikipédia, são fornecidos por editores voluntários, que
+contribuem para a base acrescentando novas entidades e editando as já existentes. Os dados
+são licenciados, em sua maioria, na licença Creative Commons Zero 1.0 Universal, que permite
+livre uso e distribuição deles sem nenhuma salvaguarda ou necessidade de autorização.
+
+A organização da base de dados é feita por meio de diversas entidades, que representam
+pessoas participantes da indústria (artistas, produtores músicais, liricistas, etc.) e 
+produções músicais, tanto em nível abstrato (composições/músicas, álbuns) quanto em nível 
+operacional (gravações, lançamentos de mídia, etc.). Além de atributos inerentes a cada 
+entidade (artistas tem nomes, músicas tem duração, etc.), o projeto documenta diversas
+formas de interação entre as entidades, característica essencial para a natureza da
+análise de rede.
+
+//Ideia para expandir: documentar aqui quais relações foram replicadas no banco de dados de grafo
+
+O acesso aos dados do MusicBrainz pode ser realizado via requisição HTTP em uma API REST ou
+via download de uma réplica completa do banco de dados do site. A escolha da opção se deu pela
+natureza da ferramenta: para permitir que a rede seja visualizada e expandida de forma ágil e 
+para a execução de algorítmos por cima dela, é necesśario que os dados sejam acessados de forma
+ágil. A API REST, apesar de ser gratuita e poder ser acessada sem nenhum tipo de autenticação, 
+apresenta um limite aproximado de uma requisição por segundo. Este limite vai contra os requisitos
+de acesso ágil às informações da rede, e por isso a opção escolhida foi o download da réplica 
+do banco.
+
+As entidades do MusicBrainz selecionadas e processadas para a construção da rede estão consolidadas na @tab:dados-musicbrainz, acompanhadas de uma breve descrição de seu significado no conjunto de
+dados e na magnitude de seus registros.
+
+#figure(
+  caption: [Entidades do MusicBrainz utilizadas no projeto e magnitude de registros.],
+  table(
+    columns: (1.4fr, 3.6fr, 1.2fr),
+    align: (left, left, right),
+    [*Entidade*], [*Descrição*], [*Registros*],
+    [Artist], [Músicos, grupos musicais e profissionais da indústria (como produtores, compositores e engenheiros de som).], [2,8 milhões],
+    [Work], [Obras intelectuais e composições abstratas (canções, partituras ou letras), fundamentais para identificar autorias e versões regravadas (_covers_).], [2,7 milhões],
+    [Release Group], [Agrupadores conceituais das diversas edições, tiragens e lançamentos de um mesmo produto músical (ex.: um mesmo álbum ou single lançado em diferentes mídias e países).], [4,4 milhões],
+    [Release], [Produtos comerciais ou distribuições de mídia física ou digital contendo faixas musicais. Enquanto um Release Group representa um álbum, os releases são as diferentes edições/lançamentos em diferentes mercados desse álbum.], [4,7 milhões],
+    [Recording], [Um áudio gravado de uma performance músical, que é posteriormente editado e inserido em uma faixa. Enquanto um Work é a criação artística músical, o Recording é sua performance.], [TODO CONTAR QUANTAS],   
+  )
+) <tab:dados-musicbrainz> 
+
+== Armazenamento e Banco de Dados orientado a Grafos
+
+Definida a fonte de dados da indústria escolhida para alimentação da plataforma, se torna 
+necessário definir a forma com que estes dados serão armazenados e servidos. 
+
+A primeira opção
+que pode ser considerada é usar um banco de dados relacional: os softwares de banco de dados
+mais populares entre desenvolvedores são relacionais @dbengines2026 @stackoverflow2025, e
+oferecem características atrativas como garantias fortes de integridade transacional 
+(transições ACID: atômicas, consistentes, isoladas e duráveis), alta maturidade e suporte à
+linguagem SQL [?]. O próprio projeto MusicBrainz utiliza
+um banco de dados PostgreSQL para armazenar seus dados.
+
+Apesar de todas essas vantagens, os bancos de dados relacionais não são necessariamente eficientes
+quando se trata de operações que exploram o relacionamento entre entidades. Embora a maioria dos
+bancos relacionais suporte a modelagem de relacionamentos entre entidades e tenha ferramentas 
+para fazer junções de tabelas (JOINs) baseadas nessas relações, essas operações podem executar 
+múltiplas operações recursivas para consultas que exijam múltiplos níveis de conexão ou 
+caminhos de tamanho variável. Nesses casos, as consultas exigem múltiplos cruzamentos de índices
+que podem se tornar custosos ou inviáveis para execução em uma janela de tempo curta @robinson2015graph. 
+
+//Se quiser expandir: escrever sobre o exemplo do join que tem no livro
+
+Exemplos de perguntas relacionadas ao domínio da indústria da música que podem ser 
+computacionalmente caras para serem respondidas usando um banco de dados relacional são aquelas
+que exploram as relações de forma mais complexa, como "Qual o menor número de conexões (colaborações,
+participações em grupos) que conecta Paul McCartney com Tim Maia?", "Artistas que lançam discos por produtoras iguais tendem a colaborar mais entre si?" e "Quais gêneros mais tem colaborações entre seus artistas, proporcionalmente?".
+
+Os bancos de dados orientados a grafos (ou sistemas de gerenciamento de bancos de dados de grafos)
+são sistemas de gerenciamento de bancos de dados que expõem um modelo de dados de grafo @robinson2015graph, com nós e arestas como principais elementos dos dados. Nesse tipo de banco, os
+relacionamentos são prioritários e as linguagens de consulta são voltadas para a fácil manipulação
+deles. Essa caracteristica é desejável para o objetivo de analisar os dados da indústria como rede,
+já que elimina a necessidade de desenho de um modelo relacional com tabelas de relacionamento muito
+para muito entre os vários tipos de entidades presentes nos dados.
+
+Esse tipo de banco também pode ser implementado com estruturas internas diferentes daquelas usadas
+em bancos relacionais (apesar disso não ser necessáriamente feito em todas as soluções). Um exemplo
+é a estrutura de _adjacência livre de índices_ (do inglês, index-free adjacency): nos bancos que
+a implementam, os nós armazenam ponteiros para outros nós, permitindo a exploração do grafo de forma
+muito ágil e eliminando a necessidade de índices. Esse tipo de implementação permite que a estrutura
+de relações seja muito melhor aproveitada em consultas e navegações complexas no grafo em comparação
+com uma abordagem comum em um banco relacional @robinson2015graph.
+
+Dadas as vantagens do uso de bancos de dados orientados a grafos para o desenvolvimento da plataforma,
+a ferramenta escolhida foi o Neo4j @neo4j, um banco de dados de grafos nativo (ou seja, que
+é implementado com a estrutura de _adjacência livre de índices_) e com nível de maturidade alto.
+
+
+== Modelagem e transformações aplicadas
+
+(um pouco sobre os mapeamentos que o parser faz, tradeoffs no sentido de relacionamentos genéricos e remoção de entidades intermediárias track e medium)
+
+(Esses abaixo seriam parágrafos bem curtos descrevendo a operação e mostrando a query simplificada)
+
+=== Relacionamento de regravações
+
+=== Relacionamento de colaborações
+
+=== Relacionamento de produções
+
+=== Relacionamento de sample
+
+== Bibliotecas e frameworks 
+(não sei se seriam esses nomes, mas a sessão falaria sobre como foi construído o front e o back. O porque dos frameworks e tradeoffs deles, e na parte do front um pouco da modelagem geral de classes e componentes)
+
+=== backend
+
+=== frontend
+
+= Resultados
+
+== Visualizações
+
+== Ferramentas interativas
+
+= Conclusão
+
+#pagebreak()
+// -------------------------------------------------------------------------
+// Referências
+// -------------------------------------------------------------------------
+= Referências
+//#bibliography("biblio.bib")
+#bibliography("biblio.bib", full: true, title: none)
