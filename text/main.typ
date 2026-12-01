@@ -280,8 +280,8 @@ dados e na magnitude de seus registros.
     [Artist], [Músicos, grupos musicais e profissionais da indústria (como produtores, compositores e engenheiros de som).], [2,8 milhões],
     [Work], [Obras intelectuais e composições abstratas (canções, partituras ou letras), fundamentais para identificar autorias e versões regravadas (_covers_).], [2,7 milhões],
     [Release Group], [Agrupadores conceituais das diversas edições, tiragens e lançamentos de um mesmo produto músical (ex.: um mesmo álbum ou single lançado em diferentes mídias e países).], [4,4 milhões],
-    [Release], [Produtos comerciais ou distribuições de mídia física ou digital contendo faixas musicais. Enquanto um Release Group representa um álbum, os releases são as diferentes edições/lançamentos em diferentes mercados desse álbum.], [4,7 milhões],
-    [Recording], [Um áudio gravado de uma performance músical, que é posteriormente editado e inserido em uma faixa. Enquanto um Work é a criação artística músical, o Recording é sua performance.], [TODO CONTAR QUANTAS],   
+    [Release], [Produtos comerciais ou distribuições de mídia física ou digital contendo faixas musicais. Enquanto um Release Group representa um álbum, os releases são as diferentes edições/lançamentos em diferentes mercados desse álbum.], [5,5 milhões],
+    [Recording], [Um áudio gravado de uma performance músical, que é posteriormente editado e inserido em uma faixa. Enquanto um Work é a criação artística músical, o Recording é sua performance.], [38,7 milhões],   
   )
 ) <tab:dados-musicbrainz> 
 
@@ -294,8 +294,8 @@ A primeira opção
 que pode ser considerada é usar um banco de dados relacional: os softwares de banco de dados
 mais populares entre desenvolvedores são relacionais @dbengines2026 @stackoverflow2025, e
 oferecem características atrativas como garantias fortes de integridade transacional 
-(transições ACID: atômicas, consistentes, isoladas e duráveis), alta maturidade e suporte à
-linguagem SQL [?]. O próprio projeto MusicBrainz utiliza
+(transações ACID: atômicas, consistentes, isoladas e duráveis), alta maturidade e suporte à
+linguagem SQL. O próprio projeto MusicBrainz utiliza
 um banco de dados PostgreSQL para armazenar seus dados.
 
 Apesar de todas essas vantagens, os bancos de dados relacionais não são necessariamente eficientes
@@ -332,8 +332,73 @@ Dadas as vantagens do uso de bancos de dados orientados a grafos para o desenvol
 a ferramenta escolhida foi o Neo4j @neo4j, um banco de dados de grafos nativo (ou seja, que
 é implementado com a estrutura de _adjacência livre de índices_) e com nível de maturidade alto.
 
+O Neo4j utiliza a linguagem de consulta Cypher para interação com os dados de grafos. Esta é uma
+linguagem feita sob medida para o Neo4j, com uma sintaxe semelhante à da linguagem SQL e baseada
+em padrões ASCII que replicam as conexões entre nós do grafo. Isso pode ser observado em consultas
+simples, como em uma consulta para obter os artistas adjacentes a um artista de interesse:
+
+```cypher
+MATCH (artist:Artist {id: "eeb1195b-f213-4ce1-b28c-8565211f8e43"})
+MATCH (artist)-[relationship]-(adjacentArtist:Artist)
+RETURN artist, relationship, adjacentArtist;
+```
+
+Devido à natureza da implementação do banco, consultas como essas são altamente eficientes, já que
+navegam e acessam apenas os nós necessários em cada expansão. O banco também permite encontrar
+facilmente, via Cypher, o caminho mais curto entre dois nós. Por exemplo, após aplicados os
+tratamentos ao grafo descritos nas seções posteriores, a consulta Cypher que responde à pergunta
+proposta "Qual o menor número de conexões que conecta Paul McCartney com Tim Maia?" é:
+
+```cypher
+MATCH
+  (a:Artist {id: "ba550d0e-adac-4864-b88b-407cab5e76af"}),
+  (b:Artist {id: "446ac261-09ae-43f4-a7e1-2c753c0813ce"})
+MATCH p = ANY SHORTEST (a) (
+  ()-[:INF_HAS_MUSICAL_CONNECTION_TO
+     |INF_HAS_PERSONAL_CONNECTION_TO
+     |INF_COLLABORATED_WITH
+     |INF_COVERED
+     |INF_PRODUCED
+     |INF_SAMPLED]-()
+){1, 10} (b)
+RETURN nodes(p) AS artists,
+       relationships(p) AS relationships,
+       length(p) AS distance;
+```
+
+Por fim, o Neo4j também possibilita integrar índices de busca textual diretamente às
+consultas em Cypher, permitindo combinar a similaridade textual com informações topológicas do
+próprio grafo, como o grau de conectividade dos nós, para ranquear e aprimorar a busca por nós
+usando campos de texto.
 
 == Modelagem e transformações aplicadas
+
+=== Leitura e tratamento dos arquivos
+
+Como introduzido anteriormente, o acesso à base de dados do MusicBrainz se deu pela
+utilização de uma cópia completa do banco de dados. Essa cópia é disponibilizada regularmente
+dividida em arquivos do tipo _tape archive_ (`tar`), um para cada entidade do banco de dados. 
+Os arquivos são compactados utilizando o algoritmo de compressão _LZMA2_ e o programa `xz`, e 
+dentro de cada contêiner `tar` há um único arquivo no formato JSON Lines (arquivo de texto 
+com diversos documentos no formato `JSON` separados por delimitadores de linha), contendo 
+os dados da respectiva entidade do banco.
+
+Para a manipulação destes arquivos, foi desenvolvido um utilitário em Python responsável por
+realizar a leitura dos dados, mapeá-los para o formato esperado pelo modelo definido para o
+grafo e inseri-los no banco via transações Cypher.
+
+O utilitário processa os arquivos com uma estratégia de leitura e descompactação em
+_streaming_: em vez de descompactar os arquivos antes da leitura, o script utiliza o programa
+`xz` para descomprimi-los à medida que são consumidos. Essa estratégia foi necessária devido ao
+volume dos arquivos, que passam de 23,7 GiB compactados para 364,8 GiB descomprimidos.
+
+O tratamento aplicado às entidades consistiu na seleção apenas dos campos relevantes e na
+normalização dos campos de data para um formato padronizado (ISO 8601). Para viabilizar a
+escrita de dezenas de milhões de nós e arestas, foram definidas restrições de unicidade sobre
+os identificadores de cada entidade — evitando duplicidades e criando índices de busca rápida
+— e a inserção foi realizada em lotes de 10.000 registros por transação, utilizando as
+cláusulas `UNWIND` e `MERGE` do Cypher.
+
 
 (um pouco sobre os mapeamentos que o parser faz, tradeoffs no sentido de relacionamentos genéricos e remoção de entidades intermediárias track e medium)
 
