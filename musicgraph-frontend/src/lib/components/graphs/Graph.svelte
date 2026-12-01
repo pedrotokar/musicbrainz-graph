@@ -327,6 +327,7 @@
     //and that's what I'm doing here
  
     function isEdgeVisible(edge: GraphEdge, direction: EdgeContext): boolean {
+        if (selectedInteraction?.shouldAlwaysShowEdge(edge)) return true;
         const filterStatus = activeFilters[edge.type];
         if (!filterStatus) return true;
         if (filterStatus.bidirectional) {
