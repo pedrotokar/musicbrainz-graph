@@ -183,8 +183,9 @@ e exige o mapeamento das relações e estudo de suas propriedades @barabasi2016n
 estudo da indústria músical como uma rede nos permite obter um entendimento melhor 
 de seu funcionamento e evolução. 
 
-//POSSÍVEL PONTO DE EXPANSÃO:
-// puxar exemplos de áreas de estudo (inclusive de estudo humano) que tiveram avanços devido a trabalhos que faziam o tratamento adequado de redes
+//POSSÍVEL PONTO DE EXPANSÃO: puxar exemplos de áreas de estudo (inclusive de
+// estudo humano) que tiveram avanços devido a trabalhos que faziam o
+// tratamento adequado de redes
 
 A compreensão de como produtores e corporações se posicionam e aproveitam
 de colaborações entre artistas estratégicos para alavancar as vendas e crescimento 
@@ -193,9 +194,21 @@ da indústria como uma rede. A análise de surgimento e crescimento de novos art
 ganha uma nova dimensão quando não apenas seus lançamentos, mas também suas 
 colaborações com os outros envolvidos da rede, são estudados. 
 
-//POSSÍVEL PONTO DE EXPANSÃO: puxar mais usos para um tratamento de rede, como ML de grafos, análise de gêneros, etc
-//ancas para maximizar o alcance e o crescimento comercial. Mais do que negócios, a topologia dessa rede atua como um registro histórico vivo da evolução cultural: a formação de clusters (comunidades) e o fluxo de arestas entre eles evidenciam como gêneros musicais nascem, se fundem e como o intercâmbio contínuo de ideias entre profissionais culmina na inovação e na criação de novas obras.
-//Por fim, o mapeamento e a modelagem formal dessas relações transcendem a análise descritiva do presente. Ao consolidar um grafo estruturado e bem fundamentado da indústria musical, este projeto atua como um habilitador técnico para futuras pesquisas. Ele prepara o terreno para aplicações avançadas de Machine Learning em Grafos (Graph ML), facilitando a criação de sistemas de recomendação sofisticados, a previsão de tendências ou a predição de futuras colaborações, consolidando o valor da análise de redes para a inteligência de dados na música.
+//POSSÍVEL PONTO DE EXPANSÃO: puxar mais usos para um tratamento de rede, como
+//ML de grafos, análise de gêneros, etc ancas para maximizar o alcance e o
+//crescimento comercial. Mais do que negócios, a topologia dessa rede atua como
+//um registro histórico vivo da evolução cultural: a formação de clusters
+//(comunidades) e o fluxo de arestas entre eles evidenciam como gêneros
+//musicais nascem, se fundem e como o intercâmbio contínuo de ideias entre
+//profissionais culmina na inovação e na criação de novas obras. Por fim, o
+//mapeamento e a modelagem formal dessas relações transcendem a análise
+//descritiva do presente. Ao consolidar um grafo estruturado e bem fundamentado
+//da indústria musical, este projeto atua como um habilitador técnico para
+//futuras pesquisas. Ele prepara o terreno para aplicações avançadas de Machine
+//Learning em Grafos (Graph ML), facilitando a criação de sistemas de
+//recomendação sofisticados, a previsão de tendências ou a predição de futuras
+//colaborações, consolidando o valor da análise de redes para a inteligência de
+//dados na música.
 
 Dada a relevância de se estudar a indústria não apenas pela ótica de participantes 
 individuais, mas também pela ótica de suas relações, se faz necessária uma plataforma que
@@ -204,8 +217,17 @@ de atributos individuais. Uma plataforma com esse objetivo deve aplicar conceito
 advindos da área da visualização da informação, cujo propósito é utilizar representações 
 visuais de dados abstratos para ampliar a cognição humana @mackinlay2011visualization.
 
-//IDEIA ALTERNATIVA - CASO SEJA NECESSÁRIO DEIXAR MAIOR
-// No entanto, a representação de redes complexas traz consigo o desafio de apresentar um grande volume de informações sem sobrecarregar o usuário ou criar emaranhados visuais ilegíveis. Para que essa plataforma seja verdadeiramente efetiva como uma ferramenta de exploração, seu desenvolvimento deve ser estritamente guiado por boas práticas e princípios de excelência gráfica. Segundo Edward Tufte, a excelência em representações gráficas consiste em comunicar ideias complexas com clareza, precisão e eficiência. A plataforma deve exibir os dados de forma a induzir o observador a focar na substância das informações — ou seja, nas interações e na dinâmica da indústria — em vez de se distrair com a metodologia ou com o próprio design da interface.
+//IDEIA ALTERNATIVA - CASO SEJA NECESSÁRIO DEIXAR MAIOR No entanto, a
+// representação de redes complexas traz consigo o desafio de apresentar um
+// grande volume de informações sem sobrecarregar o usuário ou criar
+// emaranhados visuais ilegíveis. Para que essa plataforma seja verdadeiramente
+// efetiva como uma ferramenta de exploração, seu desenvolvimento deve ser
+// estritamente guiado por boas práticas e princípios de excelência gráfica.
+// Segundo Edward Tufte, a excelência em representações gráficas consiste em
+// comunicar ideias complexas com clareza, precisão e eficiência. A plataforma
+// deve exibir os dados de forma a induzir o observador a focar na substância
+// das informações — ou seja, nas interações e na dinâmica da indústria — em
+// vez de se distrair com a metodologia ou com o próprio design da interface.
 
 Ao transformar dados brutos e abstratos relativos à indústria em marcas gráficas que
 aludam às suas conexões e propriedades estruturais de rede, uma ferramenta ideal transfere a 
@@ -257,7 +279,8 @@ entidade (artistas tem nomes, músicas tem duração, etc.), o projeto documenta
 formas de interação entre as entidades, característica essencial para a natureza da
 análise de rede.
 
-//Ideia para expandir: documentar aqui quais relações foram replicadas no banco de dados de grafo
+//Ideia para expandir: documentar aqui quais relações foram replicadas no banco
+//de dados de grafo
 
 O acesso aos dados do MusicBrainz pode ser realizado via requisição HTTP em uma API REST ou
 via download de uma réplica completa do banco de dados do site. A escolha da opção se deu pela
@@ -395,22 +418,96 @@ volume dos arquivos, que passam de 23,7 GiB compactados para 364,8 GiB descompri
 O tratamento aplicado às entidades consistiu na seleção apenas dos campos relevantes e na
 normalização dos campos de data para um formato padronizado (ISO 8601). Para viabilizar a
 escrita de dezenas de milhões de nós e arestas, foram definidas restrições de unicidade sobre
-os identificadores de cada entidade — evitando duplicidades e criando índices de busca rápida
-— e a inserção foi realizada em lotes de 10.000 registros por transação, utilizando as
+os identificadores de cada entidade, evitando duplicidades e criando índices de busca rápida, e a
+inserção foi realizada em lotes de 10.000 registros por transação, utilizando as
 cláusulas `UNWIND` e `MERGE` do Cypher.
 
 
-(um pouco sobre os mapeamentos que o parser faz, tradeoffs no sentido de relacionamentos genéricos e remoção de entidades intermediárias track e medium)
+=== Modelagem do grafo e limpeza dos dados
+
+Apesar do Neo4j ser um banco de dados de grafos sem esquema fixo, ou seja, não necessitar de
+uma estrutura pré-definida e rígida de possíveis rótulos de nós, o script de processamento
+segue uma modelagem bem definida, com rótulos de nó determinados de acordo com o tipo de
+entidade do MusicBrainz e com relacionamentos fixos, descritos adiante.
+
+A modelagem do grafo não replica todas as tabelas e entidades do esquema relacional original, 
+priorizando uma estrutura mais enxuta e voltada à navegação entre artistas e obras. Apenas as
+entidades `Artist`, `Work`, `Release Group`, `Release` e `Recording` são escritas no
+banco de grafos. Para isso, foi necessária a remoção das entidades intermediárias `Track` 
+e `Medium`: no modelo original, uma gravação (`Recording`) associa-se a uma faixa (`Track`), que
+compõe uma mídia física ou digital (`Medium`), por sua vez pertencente a um lançamento (`Release`).
+
+No grafo construído, essas duas camadas intermediárias foram omitidas como nós e incorporadas
+como propriedades (`media_index`, `media_id`, `track_index` e `track_id`) em uma aresta direta 
+entre entidades `Recording` e as `Release`s em que estão contidas
+(`(Recording)-[:IS_CONTAINED_ON]->(Release)`). 
+Essa escolha reduz drasticamente a quantidade de nós armazenados e elimina saltos 
+intermediários sem perder a informação posicional das faixas.
+
+Também adotou-se uma modelagem que priorizasse a simplicidade na definição dos tipos de
+relacionamentos base entre as entidades. O MusicBrainz lista todos os tipos de relacionamentos
+possíveis entre cada par de suas diferentes entidades, e os pares que contêm artistas são
+aqueles com maior variedade de relacionamentos e vínculos possíveis (como _member of band_, 
+_producer_, _composer_, _lyricist_ ou _married_). Por isso, os relacionamentos que envolvem
+artistas foram simplificados para dois tipos genéricos: `IS_RELATED_TO` (entre pares de 
+artistas) e `PARTICIPATED_IN` (entre artistas e gravações, lançamentos ou obras), 
+armazenando os papéis específicos em uma lista na propriedade `subtypes` da aresta. O 
+_trade-off_ dessa abordagem é evitar a explosão do número de tipos de arestas e a criação 
+de múltiplas arestas paralelas durante a ingestão, ao custo de exigir filtragem sobre a 
+propriedade `subtypes` nas etapas posteriores de processamento. 
+
+Já relações mais simples e únicas entre determinados pares de entidades, como `SAMPLES` 
+(única relação de interesse modelada entre gravações ou entre gravações e lançamentos) e 
+`IS_PERFORMANCE_OF` (única relação entre gravações e obras) foram mantidas diretamente 
+com seus tipos próprios. Os vínculos hierárquicos entre `Release` e `Release Group` e entre 
+`Release` e `Recording` foram modelados como os tipos de relacionamento `IS_INSTANCE_OF` e 
+`IS_CONTAINED_ON`. 
+
+Por fim, os créditos artísticos foram modelados como um relacionamento explícito 
+(`CREDITED_IN`), ligando artistas às gravações e lançamentos em que são creditados, 
+por facilitar diretamente as etapas futuras de pós-processamento e a inferência 
+das relações de interesse. O script Python extrai esses relacionamentos a partir da
+hierarquia presente nos documentos JSON.
+
+Concluída a carga base, aplica-se uma etapa de limpeza voltada à remoção de 
+nós indesejados da rede. O MusicBrainz utiliza um conjunto de entidades especiais de 
+catalogação (_Special Purpose Artists_), como `Various Artists`, `[unknown]`, 
+`[traditional]` e `[anonymous]`, para atribuir créditos a coletâneas ou obras sem autoria 
+identificada. 
+
+Embora úteis para catalogação, esses nós atuam em uma rede complexa como _hubs_ artificiais: 
+eles conectam artistas sem relação real entre si a uma distância de apenas dois saltos, 
+distorcendo tanto a visualização da vizinhança quanto o cálculo de caminhos mínimos. 
+Por esse motivo, 12 desses nós artificiais são removidos do banco antes da etapa 
+de inferência de relacionamentos.
+
+=== Dedução de relacionamentos 
+
+Embora o grafo base já contenha toda a informação necessária para relacionar artistas por meio
+de entidades intermediárias (`Recording`, `Release` e `Work`), resolver esses caminhos em tempo
+de consulta mostra-se custoso para uma interface interativa — especialmente em buscas de menor
+caminho de profundidade variável, como a apresentada na seção anterior. Para contornar essa
+limitação, implementou-se uma etapa de pós-processamento _offline_ que projeta e materializa
+arestas diretas entre nós `Artist`, identificadas pelo prefixo `INF_`.
+
+Nessa projeção, relacionamentos assimétricos preservam sua direção semântica (por exemplo, do
+produtor para o artista produzido), enquanto relacionamentos simétricos são armazenados uma
+única vez seguindo a convenção `a.id < b.id`. Para viabilizar a execução sobre toda a base sem
+exceder a memória do banco, as consultas de pós-processamento operam em transações em lote
+(`IN TRANSACTIONS`). Além disso, metadados estruturados associados a cada aresta (como a lista
+de faixas de uma colaboração) são serializados em formato JSON devido à restrição do Neo4j
+quanto a listas aninhadas em propriedades, sempre acompanhados da menor data identificada
+(`start_date`) para habilitar filtros temporais na plataforma.
 
 (Esses abaixo seriam parágrafos bem curtos descrevendo a operação e mostrando a query simplificada)
 
-=== Relacionamento de regravações
+==== Relacionamento de regravações
 
-=== Relacionamento de colaborações
+==== Relacionamento de colaborações
 
-=== Relacionamento de produções
+==== Relacionamento de produções
 
-=== Relacionamento de sample
+==== Relacionamento de sample
 
 == Bibliotecas e frameworks 
 (não sei se seriam esses nomes, mas a sessão falaria sobre como foi construído o front e o back. O porque dos frameworks e tradeoffs deles, e na parte do front um pouco da modelagem geral de classes e componentes)
