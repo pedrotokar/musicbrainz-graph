@@ -422,7 +422,6 @@ os identificadores de cada entidade, evitando duplicidades e criando índices de
 inserção foi realizada em lotes de 10.000 registros por transação, utilizando as
 cláusulas `UNWIND` e `MERGE` do Cypher.
 
-
 === Modelagem do grafo e limpeza dos dados
 
 Apesar do Neo4j ser um banco de dados de grafos sem esquema fixo, ou seja, não necessitar de
@@ -743,12 +742,83 @@ SET r.sampled_recordings = sampled_recordings,
     r.start_date = first_date;
 ```
 
-== Bibliotecas e frameworks 
-(não sei se seriam esses nomes, mas a sessão falaria sobre como foi construído o front e o back. O porque dos frameworks e tradeoffs deles, e na parte do front um pouco da modelagem geral de classes e componentes)
+== Arquitetura e implementação da plataforma
 
-=== backend
+Com o grafo populado e as relações de interesse materializadas no Neo4j, a plataforma web foi
+estruturada em dois módulos desacoplados: um serviço de _backend_, responsável por consultar o
+banco de dados e expor uma API REST padronizada, e uma aplicação _frontend_, encarregada da
+visualização interativa e do gerenciamento de estado e filtros no navegador.
 
-=== frontend
+=== Backend
+
+O serviço de _backend_, assim como utilitário de leitura dos arquivos do MusicBrainz, foi 
+desenvolvido em Python, utilizando o _framework_ FastAPI em conjunto com o driver oficial 
+assíncrono do Neo4j (`AsyncGraphDatabase`). 
+
+A escolha do Python deve-se à agilidade de desenvolvimento e à coesão com o restante do 
+_pipeline_ de ingestão e pós-processamento de dados. 
+Já o _framework_ FastAPI destaca-se pelo suporte nativo a sintaxe de operações assíncronas
+(`async`/`await`) do Python, permitindo aproveitar das conexões assíncronas que o Neo4j permite
+manter com o banco e auxiliando no gerenciamento o ciclo de vida dessas conexões. O framework
+também dá suporte para a validação automática de entrada e saída dos endpoints baseada em modelos
+Pydantic. A definição explícita de contratos de resposta na API é especialmente vantajosa na 
+integração com o _frontend_ desenvolvido em TypeScript, reduzindo inconsistências entre os dois 
+lados da aplicação e ajudando a reforçar os contratos e interfades entre _frontend_ e _backend_.
+
+Os endpoints da API REST se comportam de maneiras semelhantes: todos utilizam uma consulta já
+definida no banco de dados, apenas alterando quais são os nós de interesse. Os objetos retornados
+pelo driver do Neo4j após a execução da consulta passam por camada leve de normalização. Essa 
+etapa abstrai detalhes internos de armazenamento do grafo: remove o prefixo `INF_` dos tipos de 
+relacionamento, desserializa as propriedades estruturadas armazenadas como texto JSON (como 
+listas de gravações ou músicas regravadas) e converte campos temporais nativos do banco para o 
+formato ISO 8601.
+
+Como a modelagem e a dedução dos relacionamentos ocorrem previamente em etapa _offline_, a camada
+de consultas da API permanece bastante enxuta, concentrando-se em três _endpoints_ principais:
+
+- `GET /artist/{artist_id}/adjacent`: retorna o artista solicitado e toda a sua vizinhança imediata
+  conectada pelos seis tipos de relacionamentos materializados. Graças à etapa de pós-processamento,
+  a consulta resume-se a uma travessia direta de um salto:
+
+```cypher
+MATCH (sourceArtist:Artist {id: $id})
+MATCH (sourceArtist)-[relationship:INF_HAS_MUSICAL_CONNECTION_TO
+                                  |INF_HAS_PERSONAL_CONNECTION_TO
+                                  |INF_COLLABORATED_WITH
+                                  |INF_COVERED
+                                  |INF_PRODUCED
+                                  |INF_SAMPLED]-(artist:Artist)
+RETURN relationship, artist,
+       startNode(relationship).id AS start_id,
+       endNode(relationship).id AS end_id;
+```
+
+- `GET /artist/search`: realiza a busca de artistas por texto utilizando o índice _fulltext_
+  (`artist_search`) do Neo4j com correspondência aproximada (sufixo `~`), tolerando pequenos erros
+  de digitação. Para evitar que artistas homônimos pouco relevantes apareçam acima de artistas mais
+  conhecidos, a consulta combina a pontuação de similaridade textual com um fator logarítmico do
+  grau do nó no grafo base, retornando os dez primeiros resultados:
+
+```cypher
+CALL db.index.fulltext.queryNodes("artist_search", $query) YIELD node, score
+MATCH (node)-[r:IS_RELATED_TO|CREDITED_IN|PARTICIPATED_IN]-()
+WITH node, score, count(r) AS degree
+RETURN node.id AS id,
+       node.name AS name,
+       node.disambiguation AS disambiguation,
+       (score * (1 + log10(degree + 1))) AS finalScore
+ORDER BY finalScore DESC
+LIMIT 10;
+```
+
+O fator logarítmico é importante para a magnitude da quantidade de [TODO: COMPLETAR]
+
+- `GET /artist/{source_artist_id}/shortest/{target_artist_id}`: executa a consulta de caminho mínimo
+  apresentada na seção anterior (`ANY SHORTEST`, limitada a até 10 saltos sobre os relacionamentos
+  `INF_*`) e devolve os nós, as arestas e a sequência ordenada de identificadores do caminho
+  encontrado.
+
+=== Frontend
 
 = Resultados
 
