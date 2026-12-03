@@ -3,7 +3,6 @@
     //TODO: Change interaction registry from array to map
 
     //Svelte imports
-    import { onMount } from "svelte";
     import { SvelteSet } from "svelte/reactivity";
 
     //Type Imports
@@ -170,6 +169,14 @@
             pendingNodeIds.delete(artistId);
             console.log("finished expanding");
         }
+    }
+
+    // ------------------ Implementing entrypoint search flux ------------------
+    let isEntrypointOpen = $state(true);
+
+    async function handleEntrypointArtistSelected(artistId: string) {
+        isEntrypointOpen = false;
+        await expandArtist(artistId);
     }
 
     // ------------------ Implementing shortest path search flux ------------------
@@ -341,17 +348,6 @@
         })
     })
 
-    onMount(() => {
-        expandArtist("eeb1195b-f213-4ce1-b28c-8565211f8e43").then(() => {}).catch((error) => {console.error(error);});
-        setTimeout(() => {expandArtist("d8433dee-d1a8-4b40-b27c-40bc53481167").then(() => {}).catch((error) => {console.error(error);}); }, 5000);
-        // setTimeout(() => {expandArtist("dc5caa1a-2be6-4104-a34e-fab24dcd4abe").then(() => {}).catch((error) => {console.error(error);}); }, 10000);
-        // setTimeout(() => {expandArtist("d338e1b0-1f9c-4a4a-9c74-e2ffa4de79b2").then(() => {}).catch((error) => {console.error(error);}); }, 15000);
-        // setTimeout(() => {expandArtist("21176a1c-bdbf-43d0-aaae-5f2df97b09bd").then(() => {}).catch((error) => {console.error(error);}); }, 20000);
-        // setTimeout(() => {expandArtist("3a528006-1429-47f4-ae9b-2ea95343e16a").then(() => {}).catch((error) => {console.error(error);}); }, 25000);
-        // setTimeout(() => {expandArtist("b51c672b-85e0-48fe-8648-470a2422229f").then(() => {}).catch((error) => {console.error(error);}); }, 30000);
-        // setTimeout(() => {expandArtist("ba550d0e-adac-4864-b88b-407cab5e76af").then(() => {}).catch((error) => {console.error(error);}); }, 35000);
-    })
-    
     // $inspect("Active interactions: ", activeInteractions);
     // $inspect("Loaded nodes and edges were updated: ", nodes, edges);
     // $inspect("graphChangesCounter", graphChangesCounter);
@@ -385,6 +381,24 @@
         </div>
         
     </div>
+
+    {#if isEntrypointOpen}
+        <div class="modal-backdrop entrypoint-backdrop" role="presentation">
+            <div class="modal-dialog entrypoint-dialog" role="dialog" aria-modal="true" tabindex="-1">
+                <div class="modal-header">
+                    <div>
+                        <h3>Music Graph Explorer</h3>
+                        <p class="modal-subtitle">Busque um artista ou banda para começar a explorar o grafo.</p>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-search-wrapper">
+                        <ArtistSearch onArtistSelectFunction={handleEntrypointArtistSelected} />
+                    </div>
+                </div>
+            </div>
+        </div>
+    {/if}
 
     {#if isPathSearchOpen && pathSourceArtist}
         <div class="modal-backdrop" onclick={closePathSearch} role="presentation">
