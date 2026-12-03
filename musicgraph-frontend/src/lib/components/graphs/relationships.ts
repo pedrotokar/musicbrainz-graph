@@ -58,7 +58,7 @@ export const relationshipData: RelationshipRegistry = {
             const recordings = (edge.parameters as Record<string, unknown>).collaboration_recordings as [string, string][] | undefined;
             let html = `<strong>${sourceName}</strong> colaborou com <strong>${targetName}</strong>`;
             if (recordings && recordings.length > 0) {
-                html += ` nas seguintes gravações:<ul style="margin: 4px 0 8px 16px; padding: 0;">`;
+                html += ` nas seguintes gravações:<ul>`;
                 for (const [id, title] of recordings) {
                     html += `<li><a href="https://musicbrainz.org/recording/${id}" target="_blank">${title}</a></li>`;
                 }
@@ -77,7 +77,7 @@ export const relationshipData: RelationshipRegistry = {
                 ? `<strong>${sourceName}</strong> é uma banda tributo de <strong>${targetName}</strong>`
                 : `<strong>${sourceName}</strong> fez cover de músicas de <strong>${targetName}</strong>`;
             if (songs && songs.length > 0) {
-                html += `:<ul style="margin: 4px 0 8px 16px; padding: 0;">`;
+                html += `:<ul>`;
                 for (const [id, title] of songs) {
                     html += `<li><a href="https://musicbrainz.org/work/${id}" target="_blank">${title}</a></li>`;
                 }
@@ -102,7 +102,7 @@ export const relationshipData: RelationshipRegistry = {
             const recordings = (edge.parameters as Record<string, unknown>).produced_recordings as [string, string, string[]][] | undefined;
             let html = `<strong>${sourceName}</strong> produziu as seguintes obras de <strong>${targetName}</strong>:`;
             if (recordings && recordings.length > 0) {
-                html += `<ul style="margin: 4px 0 8px 16px; padding: 0;">`;
+                html += `<ul>`;
                 for (const [id, title, labels] of recordings) {
                     const type = labels.includes("Release") ? "release" : "recording";
                     html += `<li><a href="https://musicbrainz.org/${type}/${id}" target="_blank">${title}</a></li>`;
@@ -132,7 +132,7 @@ export const relationshipData: RelationshipRegistry = {
                     const type = labels.includes("Release") ? "release" : "recording";
                     return `<a href="https://musicbrainz.org/${type}/${id}" target="_blank">${title}</a>`;
                 };
-                html += `:<ul style="margin: 4px 0 8px 16px; padding: 0;">`;
+                html += `:<ul>`;
                 for (const [sampler, sampled] of samples) {
                     html += `<li>${link(sampler)} sampleou ${link(sampled)}</li>`;
                 }

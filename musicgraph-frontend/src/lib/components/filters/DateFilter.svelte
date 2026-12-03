@@ -77,14 +77,15 @@
     .title {
         font-size: 14px;
         font-weight: 700;
-        color: #000;
+        color: var(--text-primary);
     }
 
     .current-year {
         font-size: 13px;
         font-weight: 700;
-        background: #000;
-        color: #feffc0;
+        background: var(--bg-surface-hover);
+        color: var(--accent);
+        border: 1px solid var(--border-accent);
         padding: 2px 8px;
         border-radius: 4px;
     }
@@ -98,13 +99,13 @@
     .range-bound {
         font-size: 11px;
         font-weight: 600;
-        color: #333;
+        color: var(--text-secondary);
     }
 
     .year-slider {
         flex: 1;
         cursor: pointer;
-        accent-color: #000;
+        accent-color: var(--accent);
     }
 
     .checkbox-row {
@@ -119,26 +120,27 @@
         align-items: center;
         gap: 6px;
         cursor: pointer;
-        color: #111;
+        color: var(--text-primary);
     }
 
     .checkbox-label input {
         cursor: pointer;
-        accent-color: #000;
+        accent-color: var(--accent);
     }
 
     .reset-btn {
         background: none;
-        border: 1px solid #666;
+        border: 1px solid var(--border-accent);
         border-radius: 4px;
         font-size: 11px;
         padding: 2px 6px;
         cursor: pointer;
-        color: #222;
-        transition: background-color 0.15s ease;
+        color: var(--text-secondary);
+        transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .reset-btn:hover {
-        background-color: rgba(0, 0, 0, 0.08);
+        background-color: var(--bg-surface-hover);
+        color: var(--text-primary);
     }
 </style>

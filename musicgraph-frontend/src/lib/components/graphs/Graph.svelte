@@ -545,6 +545,17 @@
      onmouseenter={handleTooltipMouseEnter}
      onmouseleave={handleTooltipMouseLeave}
      role="tooltip">
+    <div class="tooltip-header">
+        <a
+            href="https://musicbrainz.org/artist/{hoveredNode.id}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="tooltip-artist-link"
+        >
+            <span>{hoveredNode.display_name}</span>
+            <span class="tooltip-external-hint">MusicBrainz ↗</span>
+        </a>
+    </div>
     {#if onRequestPathFunction}
         <div class="tooltip-actions">
             <button 
@@ -566,33 +577,131 @@
     }
 
     #tooltip {
+        --tooltip-list-max-items: 10;
+        --tooltip-item-height: 1.6em;
+
         width: max-content;
+        max-width: 340px;
+        max-height: 75vh;
+        overflow-y: auto;
         position: absolute;
         top: 0;
         left: 0;
+        z-index: 20;
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+        border: 1px solid var(--border-accent);
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-size: 13px;
+        line-height: 1.45;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-accent) transparent;
+    }
+
+    #tooltip :global(ul) {
+        margin: 6px 0 10px 2px;
+        padding: 2px 6px 2px 20px;
+        border-left: 2px solid var(--border-accent);
+        max-height: calc(var(--tooltip-item-height) * var(--tooltip-list-max-items));
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-accent) transparent;
+    }
+
+    #tooltip :global(ul:last-child) {
+        margin-bottom: 0;
+    }
+
+    #tooltip :global(li) {
+        padding: 1px 0;
+    }
+
+    #tooltip :global(li::marker) {
+        color: var(--text-muted);
+    }
+
+    #tooltip :global(a) {
+        color: var(--accent);
+        text-decoration: none;
+    }
+
+    #tooltip :global(a:hover) {
+        color: var(--accent-hover);
+        text-decoration: underline;
+    }
+
+    .tooltip-header {
+        margin-bottom: 8px;
+    }
+
+    #tooltip .tooltip-artist-link {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text-primary);
+        text-decoration: none;
+    }
+
+    #tooltip .tooltip-artist-link:hover {
+        color: var(--accent-hover);
+        text-decoration: none;
+    }
+
+    #tooltip .tooltip-external-hint {
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        flex-shrink: 0;
+    }
+
+    #tooltip .tooltip-artist-link:hover .tooltip-external-hint {
+        color: var(--accent-hover);
+        text-decoration: underline;
+    }
+
+    #tooltip::-webkit-scrollbar,
+    #tooltip :global(ul)::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    #tooltip::-webkit-scrollbar-track,
+    #tooltip :global(ul)::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    #tooltip::-webkit-scrollbar-thumb,
+    #tooltip :global(ul)::-webkit-scrollbar-thumb {
+        background-color: var(--border-accent);
+        border-radius: 999px;
     }
 
     .tooltip-actions {
         margin-bottom: 8px;
         padding-bottom: 6px;
-        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        border-bottom: 1px solid var(--border-color);
     }
 
     .tooltip-btn {
         width: 100%;
-        background-color: #2563eb;
-        color: white;
-        border: none;
+        background-color: var(--bg-surface-hover);
+        color: var(--text-primary);
+        border: 1px solid var(--border-accent);
         border-radius: 4px;
         padding: 5px 10px;
         font-size: 11px;
         font-weight: 600;
         cursor: pointer;
-        transition: background-color 0.15s ease;
+        transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .tooltip-btn:hover {
-        background-color: #1d4ed8;
+        background-color: var(--accent);
+        color: var(--bg-base);
     }
 
     .edge, .node circle, .node text {

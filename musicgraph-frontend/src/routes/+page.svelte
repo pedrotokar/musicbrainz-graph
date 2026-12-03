@@ -16,13 +16,19 @@
         width: 100%;
         height: 100%;
         overflow: hidden;
+        background-color: var(--bg-base);
+        color: var(--text-primary);
     }
 
     h1 {
         margin: 0;
-        padding: 8px 16px;
+        padding: 10px 16px;
         flex-shrink: 0;
-        font-size: 1.25rem;
+        font-size: 1.15rem;
+        font-weight: 600;
+        background-color: var(--bg-mantle);
+        border-bottom: 1px solid var(--border-color);
+        color: var(--text-primary);
     }
 
     .manager-area {

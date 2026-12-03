@@ -218,9 +218,9 @@ item selecionado: {selectedIndex} -->
 		padding: 0 var(--search-input-padding-x);
 		font-size: var(--search-input-font-size);
 		line-height: 1.4;
-		color: #111827;
-		background-color: #ffffff;
-		border: 1px solid #cbd5e1;
+		color: var(--text-primary);
+		background-color: var(--bg-mantle);
+		border: 1px solid var(--border-color);
 		border-radius: 8px;
 		box-sizing: border-box;
 		outline: none;
@@ -230,12 +230,12 @@ item selecionado: {selectedIndex} -->
 	}
 
 	.search-input::placeholder {
-		color: #94a3b8;
+		color: var(--text-muted);
 	}
 
 	.search-input:focus {
-		border-color: #64748b;
-		box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.15);
+		border-color: var(--accent);
+		box-shadow: 0 0 0 2px rgba(201, 126, 212, 0.22);
 	}
 
 	/* ===== Dropdown flutuante de resultados ===== */
@@ -245,10 +245,10 @@ item selecionado: {selectedIndex} -->
 		left: 0;
 		right: 0;
 		z-index: 1000;
-		background-color: #ffffff;
-		border: 1px solid #cbd5e1;
+		background-color: var(--bg-surface);
+		border: 1px solid var(--border-accent);
 		border-radius: 8px;
-		box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14);
+		box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
 		overflow: hidden;
 	}
 
@@ -270,7 +270,7 @@ item selecionado: {selectedIndex} -->
 		gap: 2px;
 		box-sizing: border-box;
 		cursor: pointer;
-		border-bottom: 1px solid #f1f5f9;
+		border-bottom: 1px solid var(--border-color);
 		transition: background-color 0.1s ease;
 	}
 
@@ -279,13 +279,13 @@ item selecionado: {selectedIndex} -->
 	}
 
 	.result-item.selected {
-		background-color: #f1f5f9;
+		background-color: var(--bg-surface-hover);
 	}
 
 	.artist-name {
 		font-size: var(--result-name-font-size);
 		font-weight: 500;
-		color: #0f172a;
+		color: var(--text-primary);
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -293,7 +293,7 @@ item selecionado: {selectedIndex} -->
 
 	.artist-disambiguation {
 		font-size: var(--result-desc-font-size);
-		color: #64748b;
+		color: var(--text-secondary);
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -303,10 +303,10 @@ item selecionado: {selectedIndex} -->
 	.search-status {
 		padding: 12px 14px;
 		font-size: 13px;
-		color: #64748b;
+		color: var(--text-secondary);
 	}
 
 	.search-status-error {
-		color: #dc2626;
+		color: #f38ba8;
 	}
 </style>

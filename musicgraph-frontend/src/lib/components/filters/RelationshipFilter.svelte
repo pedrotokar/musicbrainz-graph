@@ -51,8 +51,20 @@
 </ul>
 
 <style>
+    h1 {
+        margin: 0 0 10px 0;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+
     .color-legend {
         list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
     }
 
     .color-legend-line {
@@ -63,12 +75,13 @@
         display: inline-block;
         width: 1em;
         height: 1em;
-        border-radius: 2px;
+        border-radius: 3px;
         border-style: solid;
-        border-width: 2px;
-        border-color: black;
+        border-width: 1px;
+        border-color: var(--border-accent);
         background-color: var(--box-color);
         transition: background-color 0.2s ease;
+        flex-shrink: 0;
     }
 
     .legend-filter-btn {
@@ -77,7 +90,8 @@
         padding: 0;
         margin: 0;
         font: inherit;
-        color: inherit;
+        font-size: 13px;
+        color: var(--text-primary);
         cursor: pointer;
         display: flex;
         align-items: center;
@@ -87,13 +101,13 @@
     }
 
     .legend-filter-btn.inactive .color-legend-box {
-        background-color: #ccc;
+        background-color: var(--bg-surface-hover);
+        border-color: var(--border-color);
     }
 
     .legend-filter-btn.inactive .color-legend-text {
         text-decoration: line-through;
-        color: #888;
-}
-    
+        color: var(--text-muted);
+    }
 </style>
 

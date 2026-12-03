@@ -462,12 +462,13 @@
 .hud-panel {
     position: absolute;
     pointer-events: auto;
-    background: #feffc0;
+    background: var(--bg-surface-alpha);
+    color: var(--text-primary);
 
     backdrop-filter: blur(8px);
     border-radius: 8px;
-    box-shadow: 0 4px 12px #00000052;
-    border: 1px solid #000000;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    border: 1px solid var(--border-color);
 }
 
 .search-bar {
@@ -475,12 +476,18 @@
     left: 90%;
     transform: translateX(-50%);
     width: 300px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
 }
 
 .interaction-list {
     bottom: 20px;
     left: 30px;
     width: 450px;
+    padding: 12px 14px;
+    box-sizing: border-box;
 
     max-height: calc(100% - 120px);
     overflow-y: auto;
@@ -489,6 +496,8 @@
 .color-legend-filter {
     top: 20px;
     left: 20px;
+    padding: 12px 14px;
+    box-sizing: border-box;
 }
 
 .date-filter-panel {
@@ -501,17 +510,18 @@
     position: fixed;
     inset: 0;
     z-index: 100;
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(4px);
+    background: rgba(8, 5, 12, 0.72);
+    backdrop-filter: blur(6px);
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .modal-dialog {
-    background: #ffffff;
+    background: var(--bg-surface);
+    color: var(--text-primary);
     border-radius: 12px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
     width: 440px;
     max-width: 90vw;
     padding: 24px;
@@ -519,7 +529,7 @@
     flex-direction: column;
     gap: 16px;
     position: relative;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--border-accent);
 }
 
 .modal-header {
@@ -531,38 +541,38 @@
 .modal-header h3 {
     margin: 0;
     font-size: 18px;
-    color: #0f172a;
+    color: var(--text-primary);
 }
 
 .modal-subtitle {
     margin: 4px 0 0 0;
     font-size: 13px;
-    color: #64748b;
+    color: var(--text-secondary);
 }
 
 .modal-subtitle strong {
-    color: #1e293b;
+    color: var(--accent);
 }
 
 .modal-close-btn {
     background: none;
     border: none;
     font-size: 16px;
-    color: #94a3b8;
+    color: var(--text-secondary);
     cursor: pointer;
     padding: 4px 8px;
     border-radius: 6px;
 }
 
 .modal-close-btn:hover {
-    background: #f1f5f9;
-    color: #0f172a;
+    background: var(--bg-surface-hover);
+    color: var(--text-primary);
 }
 
 .modal-instruction {
     margin: 0 0 8px 0;
     font-size: 13px;
-    color: #475569;
+    color: var(--text-secondary);
 }
 
 .modal-search-wrapper {

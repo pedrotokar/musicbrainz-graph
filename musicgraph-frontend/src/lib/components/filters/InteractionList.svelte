@@ -50,7 +50,9 @@
 
 <style>
 	h4 {
-		margin-bottom: 5px;
+		margin: 0 0 8px 0;
+		font-size: 14px;
+		color: var(--text-primary);
 	}
 
 	.container {
@@ -73,16 +75,17 @@
 	#artist-container {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 4px;
+		gap: 6px;
 	}
 
 	.expand-interaction-wrapper:hover {
-		background-color: #eee !important;
+		background-color: var(--accent) !important;
+		border-color: var(--accent) !important;
 		cursor: pointer;
 	}
 
 	.expand-interaction-wrapper:hover .expand-interaction-text {
-		color: black;
+		color: var(--bg-base);
 	}
 
 	.expand-interaction-wrapper:hover img {
@@ -90,7 +93,8 @@
 	}
 
 	.expand-interaction-wrapper.selected {
-		background-color: #eee !important;
+		background-color: var(--accent) !important;
+		border-color: var(--accent) !important;
 	}
 
 	.expand-interaction-wrapper.selected img {
@@ -98,12 +102,13 @@
 	}
 
 	.expand-interaction-wrapper.selected .expand-interaction-text {
-		color: black !important;
+		color: var(--bg-base) !important;
 		font-weight: bold;
 	}
 
 	#artist-container .expand-interaction-wrapper {
-		background-color: #444;
+		background-color: var(--bg-surface-hover);
+		border: 1px solid var(--border-color);
 
 		display: flex;
 		align-items: center;
@@ -115,7 +120,7 @@
 	#artist-container .expand-interaction-text {
 		padding: 0 3px 0 1ch;
 		font-size: 85%;
-		color: white;
+		color: var(--text-primary);
 	}
 
 	#artist-container .remove-button {
@@ -124,7 +129,7 @@
 	}
 
 	#artist-container .remove-button:hover {
-		background-color: red;
+		background-color: #c94a6a;
 	}
 
 	button {
