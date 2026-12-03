@@ -14,7 +14,10 @@
 </script>
 
 <div class="container">
-	<h4>Artistas expandidos:</h4>
+	<div class="header">
+		<h4>Artistas expandidos:</h4>
+		<span class="hint">Selecione uma interação para focar nela</span>
+	</div>
 	<div id="artist-container">
 		{#each activeInteractions as interaction, index (interaction.getId())}
 			<div
@@ -49,10 +52,24 @@
 
 
 <style>
+	.header {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 6px;
+		margin-bottom: 8px;
+	}
+
 	h4 {
-		margin: 0 0 8px 0;
+		margin: 0;
 		font-size: 14px;
 		color: var(--text-primary);
+	}
+
+	.hint {
+		font-size: 11px;
+		color: var(--text-secondary);
 	}
 
 	.container {
@@ -68,7 +85,7 @@
 		padding: 10px; */
 		/* box-shadow: 0 0px 5px rgba(256, 256, 256, 0.25); */
 		/* width: 90%; */
-		max-width: 400px;
+		width: 100%;
 		box-sizing: border-box;
 	}
 

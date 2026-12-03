@@ -708,15 +708,30 @@
         transition: stroke 0.15s ease, stroke-width 0.15s ease, r 0.15s ease;
     }
 
+    .node circle {
+        stroke: rgba(237, 227, 242, 0.4);
+        stroke-width: 1.5px;
+    }
+
+    .node text {
+        fill: #ffffff;
+        paint-order: stroke;
+        stroke: rgba(12, 8, 16, 0.75);
+        stroke-width: 2.5px;
+        stroke-linejoin: round;
+        pointer-events: none;
+        user-select: none;
+    }
+
     /* Highlighted Edges */
     .edge.highlighted {
-        stroke: #1e293b;
+        stroke: #ede3f2;
         stroke-width: 3px;
     }
 
     /* Hovered Node */
     .node.hovered circle {
-        stroke: #0f172a;
+        stroke: #ffffff;
         stroke-width: 3.5px;
         r: 23px;
     }
@@ -728,7 +743,7 @@
 
     /* Adjacent Nodes */
     .node.adjacent circle {
-        stroke: #1e293b;
+        stroke: rgba(237, 227, 242, 0.85);
         stroke-width: 2.5px;
         stroke-dasharray: 4 2;
     }

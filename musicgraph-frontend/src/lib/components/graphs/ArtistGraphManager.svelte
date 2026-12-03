@@ -364,12 +364,14 @@
     </div>
     
     <div class="hud-overlay">
-        <div class="hud-panel color-legend-filter">
-            <RelationshipFilter activeFilters={activeFilters}/>
-        </div>
+        <div class="hud-left-column">
+            <div class="hud-panel color-legend-filter">
+                <RelationshipFilter activeFilters={activeFilters}/>
+            </div>
 
-        <div class="hud-panel date-filter-panel">
-            <DateFilter bind:cutoffYear bind:hideUndated minYear={minEdgeYear} />
+            <div class="hud-panel date-filter-panel">
+                <DateFilter bind:cutoffYear bind:hideUndated minYear={minEdgeYear} />
+            </div>
         </div>
         
         <div class="hud-panel interaction-list">
@@ -453,6 +455,7 @@
 }
 
 .hud-overlay {
+    --center-hud-width: 450px;
     position: absolute;
     z-index: 10;
     inset: 0;
@@ -471,11 +474,30 @@
     border: 1px solid var(--border-color);
 }
 
+.hud-left-column {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: max-content;
+    max-width: 380px;
+    pointer-events: none;
+}
+
+.hud-left-column > .hud-panel {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+}
+
 .search-bar {
     top: 20px;
-    left: 90%;
+    left: 50%;
     transform: translateX(-50%);
-    width: 300px;
+    width: var(--center-hud-width);
+    max-width: calc(100% - 40px);
     background: transparent;
     border: none;
     box-shadow: none;
@@ -484,8 +506,10 @@
 
 .interaction-list {
     bottom: 20px;
-    left: 30px;
-    width: 450px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: var(--center-hud-width);
+    max-width: calc(100% - 40px);
     padding: 12px 14px;
     box-sizing: border-box;
 
@@ -494,16 +518,11 @@
 }
 
 .color-legend-filter {
-    top: 20px;
-    left: 20px;
     padding: 12px 14px;
-    box-sizing: border-box;
 }
 
 .date-filter-panel {
-    bottom: 20px;
-    right: 30px;
-    width: 320px;
+    width: 100%;
 }
 
 .modal-backdrop {
