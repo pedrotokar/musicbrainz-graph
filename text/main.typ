@@ -811,7 +811,16 @@ ORDER BY finalScore DESC
 LIMIT 10;
 ```
 
-O fator logarítmico é importante para a magnitude da quantidade de [TODO: COMPLETAR]
+O fator logarítmico é importante para evitar que a diferença de ordens de grandeza no grau dos nós
+domine completamente a similaridade textual: por se tratar de uma rede complexa de cauda pesadq, cuja distribuição de graus aproxima-se de uma lei de potência no regime livre de escala
+($gamma approx 2,2$) @barabasi2016network, poucos artistas altamente conectados (_hubs_) possuem
+milhares de arestas, enquanto a maioria possui apenas algumas conexões. Ao aplicar `log10(degree + 1)`,
+a conectividade atua como um fator suave de desempate em favor de artistas mais relevantes, sem
+sobrepor-se a correspondências textuais exatas.
+
+// POSSÍVEL PONTO DE EXPANSÃO: adicionar uma subseção de caracterização da rede logo após as
+// transformações (3.3), explorando a distribuição de graus em escala log-log (gamma ≈ 2,2),
+// presença de hubs e comparação entre contagem de arestas (multigrafo) e vizinhos distintos.
 
 - `GET /artist/{source_artist_id}/shortest/{target_artist_id}`: executa a consulta de caminho mínimo
   apresentada na seção anterior (`ANY SHORTEST`, limitada a até 10 saltos sobre os relacionamentos
