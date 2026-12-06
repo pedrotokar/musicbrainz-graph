@@ -145,6 +145,13 @@
         await onClickCallbackFunction(node.id);
     }
 
+    function onNodeKeydown(event: KeyboardEvent, node: SimulationNode) {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            onNodeClick(node);
+        }
+    }
+
     // Used to implement the drag feature. D3 only helps handling the physics 
     // and not the screen writing. 
     // What I'm doing here is creating an svelte action factory: I get a action
@@ -526,7 +533,7 @@
                    class:adjacent={adjacentNodeIds.has(node.id)}
                    class:loading={pendingNodeIds.has(node.id)}
                    {@attach draggable(node)} 
-                   onclick={() => onNodeClick(node)} onkeydown={() => onNodeClick(node)} 
+                   onclick={() => onNodeClick(node)} onkeydown={(event) => onNodeKeydown(event, node)} 
                    onmouseenter={(event) => handleNodeMouseEnter(event, node)} 
                    onmouseleave={() => handleNodeMouseLeave()}
                    role="button" tabindex="0"

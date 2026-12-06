@@ -118,6 +118,16 @@
                 const index = activeInteractions.findIndex((interaction) => interaction.getId() == interactionId);
                 if (index !== -1) activeInteractions.splice(index, 1);
 
+                if (selectedInteraction?.getId() === interactionId) {
+                    const fallback = activeInteractions.at(-1);
+                    if (fallback) {
+                        selectInteraction(fallback);
+                    } else {
+                        selectedInteraction = undefined;
+                        lastFocusIntentId = undefined;
+                    }
+                }
+
             } catch (e) {
                 console.error("Wasn't abble to remove interaction", interaction, e);
             } finally {
