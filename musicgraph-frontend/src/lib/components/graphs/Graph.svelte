@@ -190,6 +190,7 @@
     let zoomAppliedTransform: {x: number, y: number, k: number} = $state({x: 0, y: 0, k: 1})
     const MIN_ZOOM = 0.2
     const MAX_ZOOM = 3.5
+    const ZOOM_STEP = 0.3
 
     function onZoom(event: D3ZoomEvent<SVGSVGElement, unknown>){
         zoomAppliedTransform.x = event.transform.x;
@@ -200,6 +201,17 @@
     let zoomBehavior: ZoomBehavior<SVGSVGElement, unknown> = d3.zoom<SVGSVGElement, unknown>()
         .scaleExtent([MIN_ZOOM, MAX_ZOOM])
         .on("zoom", onZoom);
+
+    function adjustZoom(delta: number) {
+        if (!svgNode) return;
+        const currentK = d3.zoomTransform(svgNode).k;
+        const targetK = Math.min(Math.max(currentK + delta, MIN_ZOOM), MAX_ZOOM);
+
+        d3.select<SVGSVGElement, unknown>(svgNode)
+            .transition()
+            .duration(200)
+            .call(zoomBehavior.scaleTo, targetK, [0, 0]);
+    }
 
     // Helper function used to implement the focus control feature. This function
     // uses native d3 calls to send the zoom to a specific node
@@ -416,6 +428,7 @@
         simulation = d3.forceSimulation(simulationNodes)
             .force("link", d3.forceLink<SimulationNode, SimulationEdge>(simulationEdges).id((d) => d.id).distance(100))
             .force("charge", d3.forceManyBody().strength(-300))
+            .force("collide", d3.forceCollide<SimulationNode>().radius(22).iterations(2))
             .force("center", d3.forceCenter(0, 0));
         if(svgNode){
             d3.select<SVGSVGElement, unknown>(svgNode).call(zoomBehavior);
@@ -545,6 +558,10 @@
             {/each}
         </g>
     </svg>
+    <div class="zoom-controls">
+        <button type="button" class="zoom-btn" onclick={() => adjustZoom(ZOOM_STEP)} aria-label="Aumentar zoom">+</button>
+        <button type="button" class="zoom-btn" onclick={() => adjustZoom(-ZOOM_STEP)} aria-label="Diminuir zoom">−</button>
+    </div>
 </div>
 
 {#if hoveredNode}
@@ -579,8 +596,47 @@
 
 <style>
     .graph-svg-wrapper {
+        position: relative;
         width: 100%;
-        height: 100%
+        height: 100%;
+    }
+
+    .zoom-controls {
+        position: absolute;
+        right: 20px;
+        bottom: 20px;
+        z-index: 5;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg-surface-alpha);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+        overflow: hidden;
+    }
+
+    .zoom-btn {
+        width: 36px;
+        height: 36px;
+        background: transparent;
+        color: var(--text-primary);
+        border: none;
+        font-size: 18px;
+        line-height: 1;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.15s ease;
+    }
+
+    .zoom-btn + .zoom-btn {
+        border-top: 1px solid var(--border-color);
+    }
+
+    .zoom-btn:hover {
+        background-color: var(--bg-surface-hover);
     }
 
     #tooltip {
