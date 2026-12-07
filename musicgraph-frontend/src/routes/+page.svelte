@@ -3,7 +3,7 @@
 </script>
 
 <div class="page-container">
-    <h1>Music Graph Explorer</h1>
+    <h1>MusicBrainz Network Viewer</h1>
     <div class="manager-area">
         <ArtistGraphManager />
     </div>

@@ -924,10 +924,82 @@ futura no servidor.
 
 = Resultados
 
+O resultado final do projeto é o _MusicBrainz Network Viewer_, uma aplicação web interativa 
+para exploração da rede de artistas e relacionamentos deduzidos a partir da base do 
+MusicBrainz. A plataforma traduz a estrutura relacional armazenada no grafo em representações
+visuais manipuláveis diretamente no navegador.
+
 // TODO: avaliar incluir indicadores práticos de resultados (ex.: tempos de resposta das consultas,
 // estatísticas consolidadas do banco/arestas materializadas ou outros indicadores quantitativos).
 
 == Visualizações
+
+A organização visual da aplicação prioriza a legibilidade da rede e o aproveitamento do espaço de
+tela, alinhando-se ao propósito da visualização da informação de transferir parte da carga
+cognitiva de análise para a percepção visual @mackinlay2011visualization. Para isso, a área de
+renderização SVG do grafo ocupa toda a janela do navegador sobre um tema escuro de alto contraste,
+enquanto os controles auxiliares (busca, filtros e lista de interações) são dispostos em painéis
+flutuantes sobrepostos nas bordas, minimizando a obstrução da rede e maximizando a área
+contínua dedicada à visualização.
+
+A visualização principal utiliza marcas gráficas circulares para representar artistas (os nós
+do grafo) e linhas conectando essas marcas para representar relacionamentos entre os artistas
+(as arestas do grafo). Utilizando a simulação de forças do D3.js, são aplicadas forças de
+enlace para artistas conectados e forças de repulsão para todos os pares de nós. O resultado
+desta combinação é dependente da quantidade de conexões de um nó: nós que são conectados a
+apenas um outro nó orbitam ao seu redor, enquanto nós ligados a mais de um artista tendem a
+se posicionar em regiões intermediárias entre eles.
+
+Dessa forma, artistas que compartilham múltiplas conexões tendem a formar agrupamentos
+visuais naturais, evidenciando cenas musicais ou parcerias recorrentes. Sobre cada nó, o
+nome do artista é exibido com contorno contrastante, preservando a leitura independentemente
+da cor de preenchimento do círculo. A @fig:visao-geral ilustra a visualização principal da
+aplicação após a expansão de artistas na rede.
+
+#figure(
+  align(center + horizon)[
+    #image("main_graph_viz.png", width: 90%)
+  ],
+  caption: [Visão geral da interface da ferramenta de visualização, destacando a organização espacial gerada pela simulação de forças e os painéis flutuantes de busca, legenda e filtros.]
+) <fig:visao-geral>
+
+Para codificar visualmente a natureza dos vínculos sem sobrecarregar o grafo com rótulos de texto
+nas arestas, foi utilizada uma codificação por cor nos nós baseada em uma paleta qualitativa de 12
+cores. Essa paleta distingue não apenas os seis tipos de relacionamentos materializados, mas
+também a direção semântica nos relacionamentos assimétricos (`COVERED`, `PRODUCED` e `SAMPLED`):
+por exemplo, um artista que regravou uma obra do artista de referência recebe uma tonalidade
+diferente daquele que teve uma obra regravada por ele. O mesmo princípio aplica-se às relações de
+produção e _sampling_.
+
+Como a codificação de cor foi feita no nó e não em sua aresta, a legenda de cor é dependente
+de um nó referencial. A determinação de qual é este nó referencial é feita de acordo com
+a interação selecionada pelo usuário:
+
+- Para a expansão de artistas, o artista expandido dessa interação recebe destaque próprio, 
+  e os artistas diretamente relacionados a ele assumem a cor correspondente ao vínculo.
+
+- Para a expansão de caminhos entre artistas, o artista origem recebe destaque próprio,
+  e os demais artistas recebem a sua coloração baseada no artista do passo anterior. 
+
+Nas duas interações, os nós presentes no grafo que não são relacionados à interação 
+permanecem em tonalidade neutra, reduzindo o ruído visual durante a inspeção de redes 
+maiores. Quando dois artistas compartilham mais de um tipo de relacionamento simultaneamente, 
+uma ordem fixa de prioridade determina a cor exibida no nó (priorizando conexões musicais 
+diretas e colaborações sobre vínculos secundários), enquanto o detalhamento completo de 
+todas as relações permanece acessível sob demanda no _tooltip_.
+
+Por fim, para facilitar a leitura em regiões densas do grafo, implementou-se um mecanismo de
+destaque dinâmico ao passar o cursor sobre qualquer nó. Essa ação amplia discretamente o
+nó focado, evidencia em alto contraste todas as arestas incidentes a ele e aplica uma borda
+tracejada aos seus vizinhos imediatos, permitindo identificar rapidamente a vizinhança local sem
+perder o contexto global da rede (@fig:hover-destaque).
+
+#figure(
+  align(center + horizon)[
+    #image("main_graph_viz_highlight.png", width: 90%)
+  ],
+  caption: [Mecanismo de destaque visual ao posicionar o cursor sobre um artista, evidenciando suas conexões diretas e vizinhos imediatos no grafo.]
+) <fig:hover-destaque>
 
 == Ferramentas interativas
 

@@ -147,7 +147,7 @@ export const relationshipData: RelationshipRegistry = {
             "color": colorScheme[10]
         },
         "backward": {
-            "displayName": "Fez um sample uma música do artista selecionado",
+            "displayName": "Fez um sample de uma música do artista selecionado",
             "color": colorScheme[11]
         }
     },

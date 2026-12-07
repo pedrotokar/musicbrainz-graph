@@ -5,6 +5,7 @@
 </script>
 
 <svelte:head>
+	<title>MusicBrainz Network Viewer</title>
 	<link rel="icon" href={favicon} />
 </svelte:head>
 

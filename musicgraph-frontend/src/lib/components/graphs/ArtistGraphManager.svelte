@@ -399,7 +399,7 @@
             <div class="modal-dialog entrypoint-dialog" role="dialog" aria-modal="true" tabindex="-1">
                 <div class="modal-header">
                     <div>
-                        <h3>Music Graph Explorer</h3>
+                        <h3>MusicBrainz Network Viewer</h3>
                         <p class="modal-subtitle">Busque um artista ou banda para começar a explorar o grafo.</p>
                     </div>
                 </div>
