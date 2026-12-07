@@ -428,7 +428,7 @@
         simulation = d3.forceSimulation(simulationNodes)
             .force("link", d3.forceLink<SimulationNode, SimulationEdge>(simulationEdges).id((d) => d.id).distance(100))
             .force("charge", d3.forceManyBody().strength(-300))
-            .force("collide", d3.forceCollide<SimulationNode>().radius(22).iterations(2))
+//            .force("collide", d3.forceCollide<SimulationNode>().radius(22).iterations(2))
             .force("center", d3.forceCenter(0, 0));
         if(svgNode){
             d3.select<SVGSVGElement, unknown>(svgNode).call(zoomBehavior);

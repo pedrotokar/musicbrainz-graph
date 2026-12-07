@@ -742,6 +742,9 @@ SET r.sampled_recordings = sampled_recordings,
     r.start_date = first_date;
 ```
 
+// TODO: avaliar incluir tabela/estatísticas do tamanho final do banco no Neo4j (nós, arestas
+// base e quantidade de arestas materializadas por tipo de relacionamento INF_*).
+
 == Arquitetura e implementação da plataforma
 
 Com o grafo populado e as relações de interesse materializadas no Neo4j, a plataforma web foi
@@ -812,7 +815,7 @@ LIMIT 10;
 ```
 
 O fator logarítmico é importante para evitar que a diferença de ordens de grandeza no grau dos nós
-domine completamente a similaridade textual: por se tratar de uma rede complexa de cauda pesadq, cuja distribuição de graus aproxima-se de uma lei de potência no regime livre de escala
+domine completamente a similaridade textual: por se tratar de uma rede complexa de cauda pesada, cuja distribuição de graus aproxima-se de uma lei de potência no regime livre de escala
 ($gamma approx 2,2$) @barabasi2016network, poucos artistas altamente conectados (_hubs_) possuem
 milhares de arestas, enquanto a maioria possui apenas algumas conexões. Ao aplicar `log10(degree + 1)`,
 a conectividade atua como um fator suave de desempate em favor de artistas mais relevantes, sem
@@ -829,7 +832,100 @@ sobrepor-se a correspondências textuais exatas.
 
 === Frontend
 
+A interface web foi desenvolvida utilizando o _framework_ Svelte (versão 5) @svelte5docs, 
+com a linguagem de programação _web_ TypeScript e a biblioteca D3.js @bostock2011d3 para a
+simulação física e os cálculos geométricos do grafo. A escolha de desenvolver usando um
+_framework_, em vez do uso direto de arquivos HTML e JavaScript, se deu pela facilidade de
+desenvolvimento, já que os _frameworks_ modernos tornam mais simples adicionar reatividade e
+reuso de componentes para a página. O uso da biblioteca D3 se deu pela sua alta gama de
+recursos prontos voltados para visualização de dados, como gerenciadores de interações de
+_zoom_ e, principalmente, o motor para cálculo das posições dos nós na tela.
+
+Especificamente, o Svelte foi escolhido devido a seu modelo de reatividade, isto é, fazer
+com que recursos que dependam de uma variável chamada de reativa sejam atualizados quando
+seu valor é alterado. Em vez de, no navegador, reconstruir em memória uma árvore virtual da 
+interface e compará-la com a versão anterior @harris2018vdom, o Svelte utiliza um sistema de
+sinais. Durante a compilação e durante sua primeira execução, as dependências de uma variável
+são mapeadas uma única vez, de forma que em atualizações futuras todos os recursos que precisam
+de atualização já são conhecidos @svelte2023runes. Com isso, o navegador do usuário não precisa
+resolver as dependências repetidas vezes dinamicamente, e portanto a execução da página é mais
+rápida. Em um contexto de visualização de dados, em que diversas marcas gráficas são desenhadas
+na tela para representar pontos de dados, essa característica é importante.
+
+Uma decisão de design importante no desenvolvimento foi dividir os papéis entre D3.js e Svelte na
+renderização da rede. Ao contrário do uso comum da biblioteca D3 como forma de manipular os
+elementos na tela, ela foi usada exclusivamente para a camada matemática e física, por meio de
+suas funções de cálculo da simulação baseada em forças (`d3-force`, combinando forças de enlace,
+repulsão entre nós e centralização), além dos comportamentos de arrasto (`d3-drag`) e
+_zoom_ (`d3-zoom`). As coordenadas calculadas pelo D3 são mantidas em estruturas reativas do Svelte
+(`$state`), que é usado para o gerenciamento das marcações SVG. Essa separação simplificou o
+controle de estilos dinâmicos, tornando mais natural a declaração das marcações e a implementação 
+do destaque visual ao passar o cursor e da integração com elementos auxiliares da interface, como
+os _tooltips_.
+
+/*No nível de componentes, a aplicação separa a gestão de dados da camada visual por meio de dois
+componentes principais: um gerenciador (`ArtistGraphManager`) e um visualizador (`Graph`). O
+componente gerenciador concentra todo o estado canônico do grafo em memória, realiza a comunicação
+com a API REST por meio de um módulo dedicado (`api-fetcher`), mantém a lista de interações ativas
+e deriva os subconjuntos filtrados de nós e arestas (`filteredNodes` e `filteredEdges`). O
+componente `Graph`, por sua vez, recebe apenas os dados já filtrados e mantém uma cópia interna
+(`simulationNodes` e `simulationEdges`) destinada à simulação do D3. Esse isolamento impede que as
+mutações de física (coordenadas e velocidades `x`, `y`, `vx` e `vy`) alterem o estado original do
+componente pai. Sempre que o usuário clica em um nó para expandi-lo ou solicita a busca de um
+caminho, o componente `Graph` apenas dispara funções de _callback_ fornecidas pelo pai, permanecendo
+desacoplado da lógica de requisição e mutação de dados.*/
+
+Para organizar de forma consistente a inclusão, remoção e filtragem de elementos no grafo, e
+evitar o acoplamento entre operações de desenho do grafo, operações de filtragem nos dados
+e gerenciamento dos comandos de interação utilizados pelo usuário, adotou-se uma arquitetura
+orientada a interações baseada na classe abstrata `GraphInteraction` (em um padrão semelhante 
+ao _Command_ @gamma1994design). Cada interação feita pelo usuário que faz novos nós serem 
+exibidos no grafo é representada por uma instância de uma subclasse de `GraphInteraction`, 
+armazenada em uma lista de interações ativas. Dessa forma, a inspeção de interações
+realizadas e a adição e remoção delas podem ser feitas de uma única maneira, independentemente 
+do tipo de interação.
+
+O projeto implementa dois tipos de interação:
+
+- `ExpandInteraction`: encapsula a expansão da vizinhança imediata de um artista a partir do
+  _endpoint_ `/adjacent`;
+- `PathInteraction`: encapsula a busca do menor caminho entre dois artistas a partir do _endpoint_
+  `/shortest`.
+
+Cada instância de interação guarda os nós e arestas retornados pela API, e eles são
+associados àquela interação. São mantidos mapas de propriedade que registram, para 
+cada nó e aresta em memória, o conjunto de interações ativas que os referenciam. Assim, 
+desfazer uma interação consiste em remover seu identificador desses mapas, e um nó ou aresta 
+só é descartado da memória quando nenhuma interação ativa o referencia mais. 
+
+Cada interação também guarda e fornece o contexto visual de qualquer nó ou aresta sob sua 
+perspectiva. Dessa forma, o papel de um nó na visualização passa a poder ser dependente
+de uma interação, permitindo que a legenda de cores e o _tooltip_ de nós variem de
+acordo com a interação selecionada pelo usuário. De maneira prática, esse sistema permite 
+que apenas nós adjacentes a um artista tenham legenda de cores, por exemplo. A interação
+também declara regras de permanência para os nós, tornando possível garantir, por exemplo, 
+que o nó central de uma expansão e todos os nós e arestas de um caminho mínimo não sejam 
+ocultados por filtros ativos.
+
+Como refinamentos práticos, as interações implementam uma variação parametrizada do
+padrão _Singleton_ @gamma1994design, utilizando referências fracas para evitar requisições
+repetidas sem reter memória após a remoção; além disso, expansões executam de forma
+concorrente sem bloquear a interface, registrando a intenção mais recente do usuário para impedir
+que uma resposta atrasada desloque indevidamente o foco da câmera.
+
+A filtragem de arestas e nós é feita de maneira _client-side_: o _backend_ envia todos os
+relacionamentos inferidos do artista expandido, e a aplicação aplica reativamente 
+os filtros por tipo e direção de relacionamento e o filtro temporal baseado na propriedade
+`start_date` de cada aresta. O _trade-off_ dessa escolha é oferecer resposta instantânea 
+ao alternar filtros ou ajustar o ano de corte sem disparar novas requisições HTTP, além de
+simplificar o desenvolvimento, ao custo de trafegar um volume maior de dados na expansão 
+inicial de artistas altamente conectados (_hubs_). Este é um ponto natural para otimização 
+futura no servidor. 
+
 = Resultados
+
+// TODO: avaliar incluir indicadores práticos de resultados (ex.: tempos de resposta das consultas,
+// estatísticas consolidadas do banco/arestas materializadas ou outros indicadores quantitativos).
 
 == Visualizações
 
