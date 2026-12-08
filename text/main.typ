@@ -10,7 +10,7 @@
 #let cor = math.op("Cor")
 #let cov = math.op("Cov")
 
-#set document(title: "Estudo e visualização das colaborações da indústria músical como rede", author: "Pedro Santos Tokar")
+#set document(title: "Estudo e visualização das colaborações da indústria musical como rede", author: "Pedro Santos Tokar")
 #set page(
   paper: "a4",
   margin: (top: 3cm, left: 3cm, right: 2cm, bottom: 2cm),
@@ -70,32 +70,30 @@
   ]
 ]
 
-#v(3cm)
+#v(2.5cm)
 
-#pad(left: 4cm, right: 0cm)[
-  #text(size: 12pt)[
+#align(center)[
+  #text(size: 12pt, weight: "bold")[
     "Declaro ser o único autor do presente projeto de monografia que
     refere-se ao plano de trabalho a ser executado para continuidade
     da monografia e ressalto que não recorri a qualquer forma de
     colaboração ou auxílio de terceiros para realizá-lo a não ser nos
-    casos e para os fins autorizados pelo professor orientador." 
+    casos e para os fins autorizados pelo professor orientador."
   ]
 ]
 
-#v(2cm)
+#v(2.5cm)
 
 #align(center)[
-  #text(size: 14pt)[
-    \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
-    
-    
+  #line(length: 70%)
+  #v(4pt)
+  #text(size: 14pt, weight: "bold")[
     Pedro Santos Tokar
   ]
 
   #v(1fr)
 
   #text(size: 14pt)[
-
     Orientador: Flávio Codeço Coelho
   ]
 
@@ -103,7 +101,7 @@
   
   #text(size: 12pt)[
     Rio de Janeiro - Brasil \ 
-    2026 // 
+    2026
   ]
 ]
 
@@ -127,30 +125,33 @@
   ]
 ]
 
-#v(2cm)
+#v(2.5cm)
 
-#pad(left: 4cm, right: 0cm)[
-  #text(size: 12pt)[
+#align(center)[
+  #text(size: 12pt, weight: "bold")[
     "Projeto de Monografia apresentado à Escola de Matemática
     Aplicada como requisito parcial para continuidade ao trabalho de
-    monografia." // 
+    monografia."
   ]
 ]
 
-#v(2cm)
+#v(2.5cm)
+
 #align(center)[
-  #text(size: 12pt)[
-    ☐ Aprovado em \_\_\_\_ de \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ de \_\_\_\_\_\_\_\_\_ // 
+  #text(size: 12pt, weight: "bold")[
+    Aprovado em \_\_\_\_ de \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ de \_\_\_\_\_\_\_\_\_
   
-    #v(1cm)
+    #v(0.8cm)
   
-    Grau atribuído ao Projeto de Monografia: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ // 
+    Grau atribuído ao Projeto de Monografia: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
   
     #v(2cm)
-  
-    Professor Orientador: Flávio Codeço Coelho \ // 
-    Escola de Matemática Aplicada \ // 
-    Fundação Getúlio Vargas // 
+
+    #line(length: 70%)
+    #v(4pt)
+    Professor Orientador: Flávio Codeço Coelho \
+    Escola de Matemática Aplicada \
+    Fundação Getulio Vargas
   ]
 ]
 #pagebreak()
@@ -165,7 +166,7 @@
 // Elementos Textuais
 // -------------------------------------------------------------------------
 #set page(numbering: "1")
-#counter(page).update(3)
+#counter(page).update(4)
 
 = Introdução
 
@@ -180,7 +181,7 @@ As relações entre essas diversas entidades constituem uma estrutura de rede co
 cujo estudo se faz essencial para a compreensão sistêmica da área: o entendimento 
 de redes complexas não é alcançável simplesmente pelo estudo dos componentes isolados 
 e exige o mapeamento das relações e estudo de suas propriedades @barabasi2016network. Portanto, o 
-estudo da indústria músical como uma rede nos permite obter um entendimento melhor 
+estudo da indústria musical como uma rede nos permite obter um entendimento melhor 
 de seu funcionamento e evolução. 
 
 //POSSÍVEL PONTO DE EXPANSÃO: puxar exemplos de áreas de estudo (inclusive de
@@ -240,19 +241,19 @@ Esse tipo de funcionalidade facilita a exploração do tema para
 pessoas interessadas em explorar melhor essa indústria, sejam elas:
 - Pesquisadoras que queiram validar hipóteses e realizar estudos;
 - Agentes que participam ativamente da indústria e desejam entender como se aproveitar de suas relações para se alavancar;
-- Entusiatas do universo músical que buscam entender mais sobre os artistas e músicas que ouvem, identificando suas principais colaborações.
+- Entusiastas do universo musical que buscam entender mais sobre os artistas e músicas que ouvem, identificando suas principais colaborações.
 
 #pagebreak()
 
 = Objetivo Final
 
 O objetivo deste projeto é fornecer uma plataforma que permita realizar a visualização e
-exploração de bases de dados relativas a indústria músical com um foco na estrutura de rede
+exploração de bases de dados relativas à indústria musical com um foco na estrutura de rede
 dos dados. A plataforma é desenvolvida como uma aplicação web e sua principal funcionalidade
 é fornecer uma visualização interativa da estrutura da rede, representando entidades como nós
 de um grafo e suas relações como arestas. Devido à natureza complexa deste tipo de base de 
 dados, a plataforma conta com ferramentas de interatividade que permitem filtrar entidades,
-mover e manipular os elementos gráficos e evidênciar elementos específicos dentre os demais.
+mover e manipular os elementos gráficos e evidenciar elementos específicos dentre os demais.
 
 #pagebreak()
 
@@ -260,7 +261,7 @@ mover e manipular os elementos gráficos e evidênciar elementos específicos de
 
 == Dados Utilizados
 
-A base de dados que representa a indústria músical utilizada para a realização do trabalho
+A base de dados que representa a indústria musical utilizada para a realização do trabalho
 é proveniente do projeto MusicBrainz @musicbrainz. O projeto consiste em uma enciclopédia online e de
 código aberto de metadados musicais que visa ser a melhor fonte para dados desta natureza 
 e oferecer uma linguagem universal para identificar músicas, habilitando a comunicação de
@@ -272,10 +273,10 @@ são licenciados, em sua maioria, na licença Creative Commons Zero 1.0 Universa
 livre uso e distribuição deles sem nenhuma salvaguarda ou necessidade de autorização.
 
 A organização da base de dados é feita por meio de diversas entidades, que representam
-pessoas participantes da indústria (artistas, produtores músicais, liricistas, etc.) e 
-produções músicais, tanto em nível abstrato (composições/músicas, álbuns) quanto em nível 
+pessoas participantes da indústria (artistas, produtores musicais, liricistas, etc.) e 
+produções musicais, tanto em nível abstrato (composições/músicas, álbuns) quanto em nível 
 operacional (gravações, lançamentos de mídia, etc.). Além de atributos inerentes a cada 
-entidade (artistas tem nomes, músicas tem duração, etc.), o projeto documenta diversas
+entidade (artistas têm nomes, músicas têm duração, etc.), o projeto documenta diversas
 formas de interação entre as entidades, característica essencial para a natureza da
 análise de rede.
 
@@ -285,7 +286,7 @@ análise de rede.
 O acesso aos dados do MusicBrainz pode ser realizado via requisição HTTP em uma API REST ou
 via download de uma réplica completa do banco de dados do site. A escolha da opção se deu pela
 natureza da ferramenta: para permitir que a rede seja visualizada e expandida de forma ágil e 
-para a execução de algorítmos por cima dela, é necesśario que os dados sejam acessados de forma
+para a execução de algoritmos por cima dela, é necessário que os dados sejam acessados de forma
 ágil. A API REST, apesar de ser gratuita e poder ser acessada sem nenhum tipo de autenticação, 
 apresenta um limite aproximado de uma requisição por segundo. Este limite vai contra os requisitos
 de acesso ágil às informações da rede, e por isso a opção escolhida foi o download da réplica 
@@ -302,9 +303,9 @@ dados e na magnitude de seus registros.
     [*Entidade*], [*Descrição*], [*Registros*],
     [Artist], [Músicos, grupos musicais e profissionais da indústria (como produtores, compositores e engenheiros de som).], [2,8 milhões],
     [Work], [Obras intelectuais e composições abstratas (canções, partituras ou letras), fundamentais para identificar autorias e versões regravadas (_covers_).], [2,7 milhões],
-    [Release Group], [Agrupadores conceituais das diversas edições, tiragens e lançamentos de um mesmo produto músical (ex.: um mesmo álbum ou single lançado em diferentes mídias e países).], [4,4 milhões],
+    [Release Group], [Agrupadores conceituais das diversas edições, tiragens e lançamentos de um mesmo produto musical (ex.: um mesmo álbum ou single lançado em diferentes mídias e países).], [4,4 milhões],
     [Release], [Produtos comerciais ou distribuições de mídia física ou digital contendo faixas musicais. Enquanto um Release Group representa um álbum, os releases são as diferentes edições/lançamentos em diferentes mercados desse álbum.], [5,5 milhões],
-    [Recording], [Um áudio gravado de uma performance músical, que é posteriormente editado e inserido em uma faixa. Enquanto um Work é a criação artística músical, o Recording é sua performance.], [38,7 milhões],   
+    [Recording], [Um áudio gravado de uma performance musical, que é posteriormente editado e inserido em uma faixa. Enquanto um Work é a criação artística musical, o Recording é sua performance.], [38,7 milhões],   
   )
 ) <tab:dados-musicbrainz> 
 
@@ -334,17 +335,17 @@ que podem se tornar custosos ou inviáveis para execução em uma janela de temp
 Exemplos de perguntas relacionadas ao domínio da indústria da música que podem ser 
 computacionalmente caras para serem respondidas usando um banco de dados relacional são aquelas
 que exploram as relações de forma mais complexa, como "Qual o menor número de conexões (colaborações,
-participações em grupos) que conecta Paul McCartney com Tim Maia?", "Artistas que lançam discos por produtoras iguais tendem a colaborar mais entre si?" e "Quais gêneros mais tem colaborações entre seus artistas, proporcionalmente?".
+participações em grupos) que conecta Paul McCartney com Tim Maia?", "Artistas que lançam discos por produtoras iguais tendem a colaborar mais entre si?" e "Quais gêneros mais têm colaborações entre seus artistas, proporcionalmente?".
 
 Os bancos de dados orientados a grafos (ou sistemas de gerenciamento de bancos de dados de grafos)
 são sistemas de gerenciamento de bancos de dados que expõem um modelo de dados de grafo @robinson2015graph, com nós e arestas como principais elementos dos dados. Nesse tipo de banco, os
 relacionamentos são prioritários e as linguagens de consulta são voltadas para a fácil manipulação
-deles. Essa caracteristica é desejável para o objetivo de analisar os dados da indústria como rede,
-já que elimina a necessidade de desenho de um modelo relacional com tabelas de relacionamento muito
-para muito entre os vários tipos de entidades presentes nos dados.
+deles. Essa característica é desejável para o objetivo de analisar os dados da indústria como rede,
+já que elimina a necessidade de desenho de um modelo relacional com tabelas de relacionamento muitos
+para muitos entre os vários tipos de entidades presentes nos dados.
 
 Esse tipo de banco também pode ser implementado com estruturas internas diferentes daquelas usadas
-em bancos relacionais (apesar disso não ser necessáriamente feito em todas as soluções). Um exemplo
+em bancos relacionais (apesar disso não ser necessariamente feito em todas as soluções). Um exemplo
 é a estrutura de _adjacência livre de índices_ (do inglês, index-free adjacency): nos bancos que
 a implementam, os nós armazenam ponteiros para outros nós, permitindo a exploração do grafo de forma
 muito ágil e eliminando a necessidade de índices. Esse tipo de implementação permite que a estrutura
@@ -484,7 +485,7 @@ de inferência de relacionamentos.
 
 Embora o grafo base já contenha os relacionamentos padrão entre artistas presentes no MusicBrainz, 
 existem alguns relacionamentos de interesse para a exploração do conjunto de dados que não
-são explícitos no grafo, isto é, não contém uma aresta própria para si advinda dos relaciomentos
+são explícitos no grafo, isto é, não contêm uma aresta própria para si advinda dos relacionamentos
 iniciais. Alguns exemplos incluem artistas que colaboraram entre si e artistas que regravaram 
 músicas de outros artistas. 
 
@@ -497,7 +498,7 @@ Para permitir que a aplicação utilize esses relacionamentos deduzidos do grafo
 a opção de resolver os caminhos em tempo de consulta, isto é, sempre que uma consulta for realizada
 no banco. Essa opção, porém, se mostra inviável por: (i) representar um custo maior em toda
 consulta, além de repetir operações para consultas iguais e (ii) por não ser compatível com
-expressões Cypher que executam algorítmos de busca no grafo, como busca por largura.
+expressões Cypher que executam algoritmos de busca no grafo, como busca por largura.
 
 Para contornar esses problemas, implementou-se uma etapa de pós-processamento _offline_ que 
 projeta e materializa arestas diretas entre nós `Artist`, identificadas pelo prefixo `INF_`.
@@ -505,7 +506,7 @@ Utilizando a própria linguagem Cypher, as arestas são deduzidas e escritas no 
 de pós-processamento. Nessa projeção, relacionamentos assimétricos preservam sua direção semântica 
 (por exemplo, do produtor para o artista produzido), enquanto relacionamentos simétricos são 
 armazenados uma única vez seguindo a convenção do nó de menor id ser a origem do relacionamento,
-enquanto o artista de maior id é o alvo do relaciomaneto (`source.id < target.id`). 
+enquanto o artista de maior id é o alvo do relacionamento (`source.id < target.id`). 
 
 Para viabilizar a execução sobre toda a base sem exceder a memória do banco, as consultas de 
 pós-processamento operam em transações em lote (`IN TRANSACTIONS`). Além disso, metadados 
@@ -754,23 +755,23 @@ visualização interativa e do gerenciamento de estado e filtros no navegador.
 
 === Backend
 
-O serviço de _backend_, assim como utilitário de leitura dos arquivos do MusicBrainz, foi 
+O serviço de _backend_, assim como o utilitário de leitura dos arquivos do MusicBrainz, foi 
 desenvolvido em Python, utilizando o _framework_ FastAPI em conjunto com o driver oficial 
 assíncrono do Neo4j (`AsyncGraphDatabase`). 
 
 A escolha do Python deve-se à agilidade de desenvolvimento e à coesão com o restante do 
 _pipeline_ de ingestão e pós-processamento de dados. 
-Já o _framework_ FastAPI destaca-se pelo suporte nativo a sintaxe de operações assíncronas
-(`async`/`await`) do Python, permitindo aproveitar das conexões assíncronas que o Neo4j permite
-manter com o banco e auxiliando no gerenciamento o ciclo de vida dessas conexões. O framework
-também dá suporte para a validação automática de entrada e saída dos endpoints baseada em modelos
+Já o _framework_ FastAPI destaca-se pelo suporte nativo à sintaxe de operações assíncronas
+(`async`/`await`) do Python, permitindo aproveitar as conexões assíncronas que o Neo4j permite
+manter com o banco e auxiliando no gerenciamento do ciclo de vida dessas conexões. O _framework_
+também dá suporte à validação automática de entrada e saída dos _endpoints_ baseada em modelos
 Pydantic. A definição explícita de contratos de resposta na API é especialmente vantajosa na 
 integração com o _frontend_ desenvolvido em TypeScript, reduzindo inconsistências entre os dois 
-lados da aplicação e ajudando a reforçar os contratos e interfades entre _frontend_ e _backend_.
+lados da aplicação e ajudando a reforçar os contratos e interfaces entre _frontend_ e _backend_.
 
-Os endpoints da API REST se comportam de maneiras semelhantes: todos utilizam uma consulta já
+Os _endpoints_ da API REST se comportam de maneiras semelhantes: todos utilizam uma consulta já
 definida no banco de dados, apenas alterando quais são os nós de interesse. Os objetos retornados
-pelo driver do Neo4j após a execução da consulta passam por camada leve de normalização. Essa 
+pelo driver do Neo4j após a execução da consulta passam por uma camada leve de normalização. Essa 
 etapa abstrai detalhes internos de armazenamento do grafo: remove o prefixo `INF_` dos tipos de 
 relacionamento, desserializa as propriedades estruturadas armazenadas como texto JSON (como 
 listas de gravações ou músicas regravadas) e converte campos temporais nativos do banco para o 
@@ -921,6 +922,8 @@ ao alternar filtros ou ajustar o ano de corte sem disparar novas requisições H
 simplificar o desenvolvimento, ao custo de trafegar um volume maior de dados na expansão 
 inicial de artistas altamente conectados (_hubs_). Este é um ponto natural para otimização 
 futura no servidor. 
+
+#pagebreak()
 
 = Resultados
 
@@ -1088,7 +1091,42 @@ aparentemente distantes se conectam na indústria musical (@fig:menor-caminho).
   caption: [Exemplo de busca de caminho mínimo entre Paul McCartney e Tim Maia no _MusicBrainz Network Viewer_, exibindo a cadeia de artistas e relacionamentos que os conectam.]
 ) <fig:menor-caminho>
 
+#pagebreak()
+
 = Conclusão
+
+O estudo da indústria musical, quando realizado utilizando lentes do estudo de grafos e redes,
+evidencia relações estruturais que dificilmente seriam percebidas em análises isoladas que
+desconsideram as conexões entre os agentes desse domínio. Apesar de representar uma excelente
+fonte de informações e dados desta indústria, a base do MusicBrainz, devido a seu volume elevado
+e organização, não é simples de se armazenar, consultar e realizar análises que se aproveitem
+da estrutura de relacionamentos implícita.
+
+Diante dessas limitações, este trabalho estruturou um fluxo completo de ingestão, transformação
+e armazenamento, baseado em uma modelagem de grafos, que permite processar os dados brutos
+exportados do MusicBrainz e armazená-los no banco de dados Neo4j. Além de executar o _pipeline_
+de transformação, o fluxo também infere e materializa no banco relacionamentos de interesse
+do domínio, etapa fundamental para permitir que operações de busca de vizinhos sejam feitas 
+de maneira rápida e que operações de busca de menor caminho sejam realizadas sobre esses
+relacionamentos com custos controláveis.
+
+A partir desta base pós-processada, desenvolveu-se uma plataforma acessível via navegador web
+(com auxílio dos _frameworks_ FastAPI e Svelte 5 e da biblioteca D3.js) que fornece visualizações
+e ferramentas interativas construídas sobre a ideia de exploração dinâmica do grafo processado.
+As ferramentas de interação são especialmente importantes neste contexto de alta quantidade
+de dados, já que elas permitem que o usuário foque sua análise em pontos de dados de
+seu interesse e organize a disposição dos elementos na tela de forma a favorecer a
+compreensão da estrutura dos dados.
+
+Conclui-se que a combinação entre modelagem orientada a grafos com relações previamente
+materializadas e visualização interativa sob demanda atende ao objetivo de tornar explorável
+uma base musical massiva. Essa abordagem apresenta algumas limitações conhecidas, como as lacunas
+de cobertura e datas na base colaborativa do MusicBrainz, as restrições da heurística de 
+regravações e a baixa diversidade de filtros, que não permitem manter e realçar apenas nós de
+interesse do usuário em um nível mais alto de controle. Apesar disso, tanto o grafo 
+estruturado quanto a arquitetura da aplicação foram concebidos de forma modular, podendo
+ser reutilizados e estendidos futuramente para adicionar novos tipos de interação e ferramentas
+na página.
 
 #pagebreak()
 // -------------------------------------------------------------------------
