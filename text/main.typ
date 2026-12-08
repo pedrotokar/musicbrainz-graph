@@ -516,9 +516,9 @@ propriedades, sempre acompanhados da menor data identificada (`start_date`) para
 filtros temporais na plataforma.
 
 As subseções a seguir detalham as regras de travessia e a lógica adotada na dedução de cada tipo
-de relacionamento materializado. Para fins de legibilidade, os trechos em Cypher apresentados são
-versões simplificadas das consultas executadas na etapa de pós-processamento, omitindo cláusulas
-auxiliares de execução em lote e serialização de propriedades.
+de relacionamento materializado. As versões simplificadas das consultas Cypher executadas na etapa
+de pós-processamento — omitindo cláusulas auxiliares de execução em lote e serialização de
+propriedades — estão reunidas no @ap:cypher.
 
 ==== Relacionamento de regravações
 
@@ -530,35 +530,15 @@ intérprete original de cada obra. Por essa razão, a dedução de regravações
 etapas sequenciais.
 
 Na primeira etapa, identifica-se o artista original de cada obra por meio de uma heurística que
-materializa a aresta auxiliar `INF_ORIGINAL_ARTIST`. Para cada `Work`, busca-se sua gravação mais
-antiga (nó com rótulo `Recording` que se relaciona com o `Work` via uma aresta `IS_PERFORMANCE_OF`), 
-ordenada pela menor data disponível entre a data da performance e a data de lançamento
-das `Release`s associadas (que contém o `Recording`, com o relacionamento `IS_CONTAINED_ON`). 
-Em seguida, reúnem-se como candidatos os compositores e letristas da obra (nós com rótulo 
-`Artist` que são origem de uma aresta `PARTICIPATED_IN` cujo alvo é o `Work`, com subtipos 
-`composer`, `writer` ou `lyricist`) e as bandas às quais pertencem (`IS_RELATED_TO` com 
-subtipos `member of band`, `founder` ou `subgroup`). Os candidatos creditados (`CREDITED_IN`) 
-nessa primeira gravação são marcados como artistas originais da obra:
-
-```cypher
-MATCH (w:Work)<-[perf:IS_PERFORMANCE_OF]-(reco:Recording)
-OPTIONAL MATCH (reco)-[:IS_CONTAINED_ON]->(rel:Release)
-WITH w, reco, MIN(coalesce(perf.start_date, rel.release_date)) AS first_date
-WHERE first_date IS NOT NULL
-ORDER BY first_date ASC, reco.id ASC
-// Para cada obra w, seleciona a gravação mais antiga e cruza com os escritores e suas bandas
-MATCH (w)<-[p:PARTICIPATED_IN]-(writer:Artist)
-WHERE any(s IN p.subtypes WHERE s IN ["composer", "writer", "lyricist"])
-OPTIONAL MATCH (writer)-[m:IS_RELATED_TO]-(band:Artist)
-WHERE any(s IN m.subtypes WHERE s IN ["member of band", "founder", "subgroup"])
-WITH w, reco, first_date,
-     COLLECT(DISTINCT writer) + COLLECT(DISTINCT band) AS candidates
-UNWIND candidates AS c
-WITH DISTINCT w, reco, first_date, c
-WHERE (c)-[:CREDITED_IN]->(reco)
-MERGE (w)-[o:INF_ORIGINAL_ARTIST]->(c)
-SET o.recording_id = reco.id, o.start_date = first_date;
-```
+materializa a aresta auxiliar `INF_ORIGINAL_ARTIST` (@ap:original-artist). Para cada `Work`,
+busca-se sua gravação mais antiga (nó com rótulo `Recording` que se relaciona com o `Work` via
+uma aresta `IS_PERFORMANCE_OF`), ordenada pela menor data disponível entre a data da performance
+e a data de lançamento das `Release`s associadas (que contêm o `Recording`, com o relacionamento
+`IS_CONTAINED_ON`). Em seguida, reúnem-se como candidatos os compositores e letristas da obra
+(nós com rótulo `Artist` que são origem de uma aresta `PARTICIPATED_IN` cujo alvo é o `Work`, com
+subtipos `composer`, `writer` ou `lyricist`) e as bandas às quais pertencem (`IS_RELATED_TO` com
+subtipos `member of band`, `founder` ou `subgroup`). Os candidatos creditados (`CREDITED_IN`)
+nessa primeira gravação são marcados como artistas originais da obra.
 
 A escolha de buscar por um nó `Artist` que represente um grupo contendo o compositor da obra
 se deu para que o artista considerado autor original da música seja condizente com os créditos 
@@ -568,23 +548,8 @@ os compositores participaram), e por isso é de maior interesse tomar a banda co
 
 Com os artistas originais definidos, a segunda etapa cria a aresta `INF_COVERED` para todo artista
 creditado em outra gravação da mesma obra (`rec.id <> o.recording_id`), desde que ele próprio não
-seja um dos artistas originais daquela composição. A consulta agrega a lista de obras regravadas
-(`covered_songs`) e a data mais antiga identificada (`start_date`):
-
-```cypher
-MATCH (coverArtist:Artist)-[:CREDITED_IN]->(rec:Recording)
-      -[perf:IS_PERFORMANCE_OF]->(w:Work)
-      -[o:INF_ORIGINAL_ARTIST]->(originalArtist:Artist)
-WHERE rec.id <> o.recording_id
-  AND NOT (w)-[:INF_ORIGINAL_ARTIST]->(coverArtist)
-OPTIONAL MATCH (rec)-[:IS_CONTAINED_ON]->(rel:Release)
-WITH coverArtist, originalArtist,
-     COLLECT(DISTINCT [w.id, w.title]) AS covered_songs,
-     MIN(coalesce(perf.start_date, rel.release_date)) AS first_date
-MERGE (coverArtist)-[r:INF_COVERED]->(originalArtist)
-SET r.covered_songs = covered_songs,
-    r.start_date = first_date;
-```
+seja um dos artistas originais daquela composição. A consulta (@ap:covered) agrega a lista de obras
+regravadas (`covered_songs`) e a data mais antiga identificada (`start_date`).
 
 Por se tratar de uma heurística sobre dados colaborativos, a abordagem possui limitações
 conhecidas: ela pode não classificar corretamente o autor de obras clássicas ou tradicionais 
@@ -603,23 +568,9 @@ artistas. Por se tratar de uma relação simétrica, segue-se a convenção de a
 artistas distintos que aparecem creditados (`CREDITED_IN`) em uma mesma `Recording` são conectados
 por essa aresta.
 
-Durante a agregação, a consulta reúne todas as gravações em comum entre o par de artistas
-(`collaboration_recordings`) e obtém a data da primeira colaboração a partir da menor data entre
-a performance da gravação e seus lançamentos associados:
-
-```cypher
-MATCH (a:Artist)-[:CREDITED_IN]->(rec:Recording)<-[:CREDITED_IN]-(b:Artist)
-WHERE a.id < b.id
-OPTIONAL MATCH (rec)-[:IS_CONTAINED_ON]->(rel:Release)
-WITH a, b, rec,
-     MIN(coalesce(rec.performance_date, rel.release_date)) AS rec_date
-WITH a, b,
-     COLLECT(DISTINCT [rec.id, rec.title]) AS collaboration_recordings,
-     MIN(rec_date) AS first_collaboration_date
-MERGE (a)-[r:INF_COLLABORATED_WITH]->(b)
-SET r.collaboration_recordings = collaboration_recordings,
-    r.start_date = first_collaboration_date;
-```
+Durante a agregação (@ap:collaborated), a consulta reúne todas as gravações em comum entre o par
+de artistas (`collaboration_recordings`) e obtém a data da primeira colaboração a partir da menor
+data entre a performance da gravação e seus lançamentos associados.
 
 Adicionalmente, relacionamentos explícitos `IS_RELATED_TO` do MusicBrainz com o subtipo
 `collaboration` também são convertidos em arestas `INF_COLLABORATED_WITH` em uma etapa posterior.
@@ -642,38 +593,13 @@ facilitar a filtragem e a leitura visual da rede:
 
 Por representarem conexões simétricas, ambas seguem a convenção de orientação única
 (`src.id < dst.id`), unificando em uma mesma aresta os subtipos acumulados entre o par de artistas
-e preservando a menor data inicial registrada (`start_date`). A mesma etapa de classificação também
-gera as arestas complementares de `INF_COLLABORATED_WITH` (subtipo `collaboration`) e `INF_COVERED`
-(subtipo `tribute`) mencionadas anteriormente, sem sobrescrever aquelas já materializadas com
-metadados de gravações ou obras:
-
-```cypher
-MATCH (x:Artist)-[rel:IS_RELATED_TO]->(y:Artist)
-WHERE x <> y
-WITH x, y, rel,
-     CASE
-       WHEN any(s IN rel.subtypes WHERE s IN ["member of band", "founder", ...])
-       THEN "INF_HAS_MUSICAL_CONNECTION_TO"
-       WHEN any(s IN rel.subtypes WHERE s IN ["parent", "sibling", "married", ...])
-       THEN "INF_HAS_PERSONAL_CONNECTION_TO"
-     END AS relType
-WHERE relType IS NOT NULL
-WITH
-  CASE WHEN x.id < y.id THEN x ELSE y END AS src,
-  CASE WHEN x.id < y.id THEN y ELSE x END AS dst,
-  relType, rel.subtypes AS subtypes, rel.start_date AS startDate
-WITH src, dst, relType,
-     apoc.coll.toSet(apoc.coll.flatten(COLLECT(subtypes))) AS allSubtypes,
-     MIN(startDate) AS firstDate
-CALL apoc.merge.relationship(
-  src, relType, {}, {subtypes: allSubtypes, start_date: firstDate}, dst, {}
-) YIELD rel
-RETURN count(rel);
-```
-
-Como o tipo da aresta resultante varia dinamicamente conforme a classificação do bloco `CASE`, a
-criação do relacionamento utiliza o procedimento `apoc.merge.relationship` (da biblioteca APOC do
-Neo4j) em substituição à cláusula estática `MERGE`.
+e preservando a menor data inicial registrada (`start_date`). A mesma etapa de classificação
+(@ap:related) também gera as arestas complementares de `INF_COLLABORATED_WITH` (subtipo
+`collaboration`) e `INF_COVERED` (subtipo `tribute`) mencionadas anteriormente, sem sobrescrever
+aquelas já materializadas com metadados de gravações ou obras. Como o tipo da aresta resultante
+varia dinamicamente conforme a classificação do bloco `CASE`, a criação do relacionamento utiliza
+o procedimento `apoc.merge.relationship` (da biblioteca APOC do Neo4j) em substituição à cláusula
+estática `MERGE`.
 
 ==== Relacionamento de produções
 
@@ -683,33 +609,14 @@ conecta um artista que participou com o papel de produtor (`PARTICIPATED_IN` con
 `producer`) em um lançamento (`Release`) ou gravação (`Recording`) a outro artista distinto
 creditado (`CREDITED_IN`) nesse mesmo item.
 
-Para a extração da data inicial de produção (`start_date`), a consulta distingue o tipo da entidade
-intermediária: quando o crédito de produção ocorre diretamente em uma `Release`, utiliza-se sua data
-de lançamento (`release_date`); quando ocorre em uma `Recording`, adota-se a menor data disponível
-entre a data de performance e a data dos lançamentos que a contêm. Todos os lançamentos e gravações
-produzidos para aquele artista são agregados na propriedade `produced_recordings`:
-
-```cypher
-MATCH (producer:Artist)-[p:PARTICIPATED_IN]->(item:Release|Recording)
-      <-[:CREDITED_IN]-(artist:Artist)
-WHERE "producer" IN p.subtypes AND producer <> artist
-OPTIONAL MATCH (item)-[:IS_CONTAINED_ON]->(rel:Release)
-WITH producer, artist, item,
-     CASE
-       WHEN "Release" IN labels(item) THEN item.release_date
-       ELSE coalesce(item.performance_date, rel.release_date)
-     END AS prodDate
-WITH producer, artist,
-     COLLECT(DISTINCT [item.id, item.title, labels(item)]) AS produced_recordings,
-     MIN(prodDate) AS first_production_date
-MERGE (producer)-[r:INF_PRODUCED]->(artist)
-SET r.produced_recordings = produced_recordings,
-    r.start_date = first_production_date;
-```
-
-O armazenamento dos rótulos de nós `Release` e `Recording` produzidos é importante para
-permitir que a ferramenta possa corretamente mostrar _links_ que permitam abrir as obras
-no próprio site do MusicBrainz para exploração futura.
+Para a extração da data inicial de produção (`start_date`), a consulta (@ap:produced) distingue o
+tipo da entidade intermediária: quando o crédito de produção ocorre diretamente em uma `Release`,
+utiliza-se sua data de lançamento (`release_date`); quando ocorre em uma `Recording`, adota-se a
+menor data disponível entre a data de performance e a data dos lançamentos que a contêm. Todos os
+lançamentos e gravações produzidos para aquele artista são agregados na propriedade
+`produced_recordings`. O armazenamento dos rótulos de nós `Release` e `Recording` produzidos é
+importante para permitir que a ferramenta possa corretamente mostrar _links_ que permitam abrir
+as obras no próprio site do MusicBrainz para exploração futura.
 
 ==== Relacionamento de sample
 
@@ -719,29 +626,12 @@ trecho musical (_sample_) ao artista da obra original sampleada
 (`CREDITED_IN`) em uma gravação (`Recording`) que possui uma aresta `SAMPLES` apontando para outra
 gravação ou lançamento (`Recording|Release`) em que um artista distinto é creditado.
 
-Na agregação, a propriedade `sampled_recordings` registra todos os pares de obras envolvidos —
-armazenando, tanto para a gravação que faz o _sample_ quanto para o item sampleado, seus
-identificadores, títulos e rótulos de nó (novamente permitindo a geração de _links_ diretos para o
-MusicBrainz). A data inicial (`start_date`) corresponde à menor data disponível da gravação que
-incorpora o _sample_, obtida entre sua data de performance e as datas dos lançamentos em que está
-contida:
-
-```cypher
-MATCH (samplingArtist:Artist)-[:CREDITED_IN]->(rec:Recording)
-MATCH (rec)-[:SAMPLES]->(sampledItem:Recording|Release)
-      <-[:CREDITED_IN]-(sampledArtist:Artist)
-WHERE samplingArtist <> sampledArtist
-OPTIONAL MATCH (rec)-[:IS_CONTAINED_ON]->(rel:Release)
-WITH samplingArtist, sampledArtist,
-     COLLECT(DISTINCT [
-       [rec.id, rec.title, labels(rec)],
-       [sampledItem.id, sampledItem.title, labels(sampledItem)]
-     ]) AS sampled_recordings,
-     MIN(coalesce(rec.performance_date, rel.release_date)) AS first_date
-MERGE (samplingArtist)-[r:INF_SAMPLED]->(sampledArtist)
-SET r.sampled_recordings = sampled_recordings,
-    r.start_date = first_date;
-```
+Na agregação (@ap:sampled), a propriedade `sampled_recordings` registra todos os pares de obras
+envolvidos — armazenando, tanto para a gravação que faz o _sample_ quanto para o item sampleado,
+seus identificadores, títulos e rótulos de nó (novamente permitindo a geração de _links_ diretos
+para o MusicBrainz). A data inicial (`start_date`) corresponde à menor data disponível da gravação
+que incorpora o _sample_, obtida entre sua data de performance e as datas dos lançamentos em que
+está contida.
 
 // TODO: avaliar incluir tabela/estatísticas do tamanho final do banco no Neo4j (nós, arestas
 // base e quantidade de arestas materializadas por tipo de relacionamento INF_*).
@@ -1135,3 +1025,137 @@ na página.
 = Referências
 //#bibliography("biblio.bib")
 #bibliography("biblio.bib", full: true, title: none)
+
+#pagebreak()
+// -------------------------------------------------------------------------
+// Apêndices
+// -------------------------------------------------------------------------
+#counter(heading).update(0)
+#set heading(numbering: "A.1.", supplement: [Apêndice])
+
+= Consultas Cypher de pós-processamento <ap:cypher>
+
+Este apêndice reúne as versões simplificadas das consultas Cypher executadas na etapa de
+pós-processamento do grafo para dedução e materialização dos relacionamentos inferidos (`INF_*`).
+Para maior clareza, foram omitidas cláusulas auxiliares de execução em transações em lote
+(`IN TRANSACTIONS`) e de serialização de listas em formato JSON.
+
+== Identificação do artista original (`INF_ORIGINAL_ARTIST`) <ap:original-artist>
+
+```cypher
+MATCH (w:Work)<-[perf:IS_PERFORMANCE_OF]-(reco:Recording)
+OPTIONAL MATCH (reco)-[:IS_CONTAINED_ON]->(rel:Release)
+WITH w, reco, MIN(coalesce(perf.start_date, rel.release_date)) AS first_date
+WHERE first_date IS NOT NULL
+ORDER BY first_date ASC, reco.id ASC
+// Para cada obra w, seleciona a gravação mais antiga e cruza com os escritores e suas bandas
+MATCH (w)<-[p:PARTICIPATED_IN]-(writer:Artist)
+WHERE any(s IN p.subtypes WHERE s IN ["composer", "writer", "lyricist"])
+OPTIONAL MATCH (writer)-[m:IS_RELATED_TO]-(band:Artist)
+WHERE any(s IN m.subtypes WHERE s IN ["member of band", "founder", "subgroup"])
+WITH w, reco, first_date,
+     COLLECT(DISTINCT writer) + COLLECT(DISTINCT band) AS candidates
+UNWIND candidates AS c
+WITH DISTINCT w, reco, first_date, c
+WHERE (c)-[:CREDITED_IN]->(reco)
+MERGE (w)-[o:INF_ORIGINAL_ARTIST]->(c)
+SET o.recording_id = reco.id, o.start_date = first_date;
+```
+
+== Dedução de regravações (`INF_COVERED`) <ap:covered>
+
+```cypher
+MATCH (coverArtist:Artist)-[:CREDITED_IN]->(rec:Recording)
+      -[perf:IS_PERFORMANCE_OF]->(w:Work)
+      -[o:INF_ORIGINAL_ARTIST]->(originalArtist:Artist)
+WHERE rec.id <> o.recording_id
+  AND NOT (w)-[:INF_ORIGINAL_ARTIST]->(coverArtist)
+OPTIONAL MATCH (rec)-[:IS_CONTAINED_ON]->(rel:Release)
+WITH coverArtist, originalArtist,
+     COLLECT(DISTINCT [w.id, w.title]) AS covered_songs,
+     MIN(coalesce(perf.start_date, rel.release_date)) AS first_date
+MERGE (coverArtist)-[r:INF_COVERED]->(originalArtist)
+SET r.covered_songs = covered_songs,
+    r.start_date = first_date;
+```
+
+== Dedução de colaborações (`INF_COLLABORATED_WITH`) <ap:collaborated>
+
+```cypher
+MATCH (a:Artist)-[:CREDITED_IN]->(rec:Recording)<-[:CREDITED_IN]-(b:Artist)
+WHERE a.id < b.id
+OPTIONAL MATCH (rec)-[:IS_CONTAINED_ON]->(rel:Release)
+WITH a, b, rec,
+     MIN(coalesce(rec.performance_date, rel.release_date)) AS rec_date
+WITH a, b,
+     COLLECT(DISTINCT [rec.id, rec.title]) AS collaboration_recordings,
+     MIN(rec_date) AS first_collaboration_date
+MERGE (a)-[r:INF_COLLABORATED_WITH]->(b)
+SET r.collaboration_recordings = collaboration_recordings,
+    r.start_date = first_collaboration_date;
+```
+
+== Classificação de conexões diretas (`IS_RELATED_TO`) <ap:related>
+
+```cypher
+MATCH (x:Artist)-[rel:IS_RELATED_TO]->(y:Artist)
+WHERE x <> y
+WITH x, y, rel,
+     CASE
+       WHEN any(s IN rel.subtypes WHERE s IN ["member of band", "founder", ...])
+       THEN "INF_HAS_MUSICAL_CONNECTION_TO"
+       WHEN any(s IN rel.subtypes WHERE s IN ["parent", "sibling", "married", ...])
+       THEN "INF_HAS_PERSONAL_CONNECTION_TO"
+     END AS relType
+WHERE relType IS NOT NULL
+WITH
+  CASE WHEN x.id < y.id THEN x ELSE y END AS src,
+  CASE WHEN x.id < y.id THEN y ELSE x END AS dst,
+  relType, rel.subtypes AS subtypes, rel.start_date AS startDate
+WITH src, dst, relType,
+     apoc.coll.toSet(apoc.coll.flatten(COLLECT(subtypes))) AS allSubtypes,
+     MIN(startDate) AS firstDate
+CALL apoc.merge.relationship(
+  src, relType, {}, {subtypes: allSubtypes, start_date: firstDate}, dst, {}
+) YIELD rel
+RETURN count(rel);
+```
+
+== Dedução de produções (`INF_PRODUCED`) <ap:produced>
+
+```cypher
+MATCH (producer:Artist)-[p:PARTICIPATED_IN]->(item:Release|Recording)
+      <-[:CREDITED_IN]-(artist:Artist)
+WHERE "producer" IN p.subtypes AND producer <> artist
+OPTIONAL MATCH (item)-[:IS_CONTAINED_ON]->(rel:Release)
+WITH producer, artist, item,
+     CASE
+       WHEN "Release" IN labels(item) THEN item.release_date
+       ELSE coalesce(item.performance_date, rel.release_date)
+     END AS prodDate
+WITH producer, artist,
+     COLLECT(DISTINCT [item.id, item.title, labels(item)]) AS produced_recordings,
+     MIN(prodDate) AS first_production_date
+MERGE (producer)-[r:INF_PRODUCED]->(artist)
+SET r.produced_recordings = produced_recordings,
+    r.start_date = first_production_date;
+```
+
+== Dedução de _samples_ (`INF_SAMPLED`) <ap:sampled>
+
+```cypher
+MATCH (samplingArtist:Artist)-[:CREDITED_IN]->(rec:Recording)
+MATCH (rec)-[:SAMPLES]->(sampledItem:Recording|Release)
+      <-[:CREDITED_IN]-(sampledArtist:Artist)
+WHERE samplingArtist <> sampledArtist
+OPTIONAL MATCH (rec)-[:IS_CONTAINED_ON]->(rel:Release)
+WITH samplingArtist, sampledArtist,
+     COLLECT(DISTINCT [
+       [rec.id, rec.title, labels(rec)],
+       [sampledItem.id, sampledItem.title, labels(sampledItem)]
+     ]) AS sampled_recordings,
+     MIN(coalesce(rec.performance_date, rel.release_date)) AS first_date
+MERGE (samplingArtist)-[r:INF_SAMPLED]->(sampledArtist)
+SET r.sampled_recordings = sampled_recordings,
+    r.start_date = first_date;
+```

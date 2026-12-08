@@ -64,7 +64,6 @@ driver.execute_query("CREATE CONSTRAINT IF NOT EXISTS FOR (n:Work) REQUIRE n.id 
 driver.execute_query("CREATE CONSTRAINT IF NOT EXISTS FOR (n:Release) REQUIRE n.id IS UNIQUE")
 driver.execute_query("CREATE CONSTRAINT IF NOT EXISTS FOR (n:ReleaseGroup) REQUIRE n.id IS UNIQUE")
 driver.execute_query("CREATE CONSTRAINT IF NOT EXISTS FOR (n:Recording) REQUIRE n.id IS UNIQUE")
-# driver.execute_query("CREATE FULLTEXT INDEX artist_search FOR (n:Artist) ON EACH [n.name, n.aliases];")
 
 def get_batch_insert_function(query):
     def batch_insert(tx, batch):

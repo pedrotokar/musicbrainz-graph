@@ -96,3 +96,9 @@ with driver.session() as session:
         print(f"{summary.counters.relationships_created} relacionamentos materializados.")
 
 print("Materialização das relações inferidas concluída!")
+
+# Cria o índice fulltext utilizado na busca aproximada de artistas
+driver.execute_query(
+    "CREATE FULLTEXT INDEX artist_search IF NOT EXISTS FOR (n:Artist) ON EACH [n.name, n.aliases]"
+)
+print("Índice fulltext 'artist_search' garantido com sucesso!")

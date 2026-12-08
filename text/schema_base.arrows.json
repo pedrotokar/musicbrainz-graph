@@ -1,0 +1,303 @@
+{
+  "style": {
+    "font-family": "sans-serif",
+    "background-color": "#ffffff",
+    "background-image": "",
+    "background-size": "100%",
+    "node-color": "#ffffff",
+    "border-width": 3,
+    "border-color": "#2b2b2b",
+    "radius": 55,
+    "node-padding": 5,
+    "node-margin": 2,
+    "outside-position": "auto",
+    "node-icon-image": "",
+    "node-background-image": "",
+    "icon-position": "inside",
+    "icon-size": 64,
+    "caption-position": "inside",
+    "caption-max-width": 200,
+    "caption-color": "#ffffff",
+    "caption-font-size": 20,
+    "caption-font-weight": "bold",
+    "label-position": "inside",
+    "label-display": "pill",
+    "label-color": "#000000",
+    "label-background-color": "#ffffff",
+    "label-border-color": "#000000",
+    "label-border-width": 2,
+    "label-font-size": 16,
+    "label-padding": 5,
+    "label-margin": 4,
+    "directionality": "directed",
+    "detail-position": "inline",
+    "detail-orientation": "parallel",
+    "arrow-width": 3,
+    "arrow-color": "#555555",
+    "margin-start": 5,
+    "margin-end": 5,
+    "margin-peer": 24,
+    "attachment-start": "normal",
+    "attachment-end": "normal",
+    "relationship-icon-image": "",
+    "type-color": "#222222",
+    "type-background-color": "#ffffff",
+    "type-border-color": "#000000",
+    "type-border-width": 0,
+    "type-font-size": 14,
+    "type-padding": 4,
+    "property-position": "outside",
+    "property-alignment": "colon",
+    "property-color": "#333333",
+    "property-font-size": 13,
+    "property-font-weight": "normal"
+  },
+  "nodes": [
+    {
+      "id": "n0",
+      "position": {
+        "x": -260,
+        "y": 0
+      },
+      "caption": "Artist",
+      "labels": [],
+      "properties": {
+        "id": "UUID (unique)",
+        "name": "String",
+        "aliases": "String[]",
+        "disambiguation": "String",
+        "begin / end": "String",
+        "ended": "Boolean"
+      },
+      "style": {
+        "node-color": "#3b82f6",
+        "border-color": "#1d4ed8",
+        "radius": 62,
+        "outside-position": "west"
+      }
+    },
+    {
+      "id": "n1",
+      "position": {
+        "x": 280,
+        "y": -280
+      },
+      "caption": "Work",
+      "labels": [],
+      "properties": {
+        "id": "UUID (unique)",
+        "title": "String",
+        "type": "String"
+      },
+      "style": {
+        "node-color": "#22c55e",
+        "border-color": "#15803d",
+        "outside-position": "east"
+      }
+    },
+    {
+      "id": "n2",
+      "position": {
+        "x": 280,
+        "y": 0
+      },
+      "caption": "Recording",
+      "labels": [],
+      "properties": {
+        "id": "UUID (unique)",
+        "title": "String",
+        "performance_date": "Date"
+      },
+      "style": {
+        "node-color": "#f97316",
+        "border-color": "#c2410c",
+        "outside-position": "east"
+      }
+    },
+    {
+      "id": "n3",
+      "position": {
+        "x": 280,
+        "y": 320
+      },
+      "caption": "Release",
+      "labels": [],
+      "properties": {
+        "id": "UUID (unique)",
+        "title": "String",
+        "release_date": "Date",
+        "status": "String"
+      },
+      "style": {
+        "node-color": "#a855f7",
+        "border-color": "#7e22ce",
+        "outside-position": "east"
+      }
+    },
+    {
+      "id": "n4",
+      "position": {
+        "x": -260,
+        "y": 320
+      },
+      "caption": "ReleaseGroup",
+      "labels": [],
+      "properties": {
+        "id": "UUID (unique)",
+        "title": "String",
+        "type": "String",
+        "secondary_types": "String[]",
+        "first_release_date": "Date"
+      },
+      "style": {
+        "node-color": "#eab308",
+        "border-color": "#a16207",
+        "caption-color": "#1f2937",
+        "radius": 62,
+        "outside-position": "west"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "r0",
+      "fromId": "n0",
+      "toId": "n0",
+      "type": "IS_RELATED_TO",
+      "properties": {
+        "subtypes": "String[]",
+        "start_date": "Date",
+        "end_date": "Date"
+      },
+      "style": {
+        "arrow-color": "#1d4ed8",
+        "type-color": "#1d4ed8"
+      }
+    },
+    {
+      "id": "r1",
+      "fromId": "n0",
+      "toId": "n1",
+      "type": "PARTICIPATED_IN",
+      "properties": {
+        "subtypes": "String[]"
+      },
+      "style": {}
+    },
+    {
+      "id": "r2",
+      "fromId": "n0",
+      "toId": "n2",
+      "type": "CREDITED_IN",
+      "properties": {},
+      "style": {
+        "arrow-color": "#dc2626",
+        "type-color": "#dc2626"
+      }
+    },
+    {
+      "id": "r3",
+      "fromId": "n0",
+      "toId": "n2",
+      "type": "PARTICIPATED_IN",
+      "properties": {
+        "subtypes": "String[]"
+      },
+      "style": {}
+    },
+    {
+      "id": "r4",
+      "fromId": "n0",
+      "toId": "n3",
+      "type": "CREDITED_IN",
+      "properties": {},
+      "style": {
+        "arrow-color": "#dc2626",
+        "type-color": "#dc2626"
+      }
+    },
+    {
+      "id": "r5",
+      "fromId": "n0",
+      "toId": "n3",
+      "type": "PARTICIPATED_IN",
+      "properties": {
+        "subtypes": "String[]"
+      },
+      "style": {}
+    },
+    {
+      "id": "r6",
+      "fromId": "n0",
+      "toId": "n4",
+      "type": "CREDITED_IN",
+      "properties": {},
+      "style": {
+        "arrow-color": "#dc2626",
+        "type-color": "#dc2626"
+      }
+    },
+    {
+      "id": "r7",
+      "fromId": "n0",
+      "toId": "n4",
+      "type": "PARTICIPATED_IN",
+      "properties": {
+        "subtypes": "String[]"
+      },
+      "style": {}
+    },
+    {
+      "id": "r8",
+      "fromId": "n2",
+      "toId": "n1",
+      "type": "IS_PERFORMANCE_OF",
+      "properties": {
+        "start_date": "Date",
+        "end_date": "Date"
+      },
+      "style": {}
+    },
+    {
+      "id": "r9",
+      "fromId": "n2",
+      "toId": "n2",
+      "type": "SAMPLES",
+      "properties": {},
+      "style": {
+        "arrow-color": "#b45309",
+        "type-color": "#b45309"
+      }
+    },
+    {
+      "id": "r10",
+      "fromId": "n2",
+      "toId": "n3",
+      "type": "IS_CONTAINED_ON",
+      "properties": {
+        "media_index / media_id": "Int / UUID",
+        "track_index / track_id": "Int / UUID"
+      },
+      "style": {}
+    },
+    {
+      "id": "r11",
+      "fromId": "n2",
+      "toId": "n3",
+      "type": "SAMPLES",
+      "properties": {},
+      "style": {
+        "arrow-color": "#b45309",
+        "type-color": "#b45309"
+      }
+    },
+    {
+      "id": "r12",
+      "fromId": "n3",
+      "toId": "n4",
+      "type": "IS_INSTANCE_OF",
+      "properties": {},
+      "style": {}
+    }
+  ]
+}

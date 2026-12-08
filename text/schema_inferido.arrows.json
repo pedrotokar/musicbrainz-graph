@@ -1,0 +1,217 @@
+{
+  "style": {
+    "font-family": "sans-serif",
+    "background-color": "#ffffff",
+    "background-image": "",
+    "background-size": "100%",
+    "node-color": "#ffffff",
+    "border-width": 3,
+    "border-color": "#2b2b2b",
+    "radius": 58,
+    "node-padding": 5,
+    "node-margin": 2,
+    "outside-position": "auto",
+    "node-icon-image": "",
+    "node-background-image": "",
+    "icon-position": "inside",
+    "icon-size": 64,
+    "caption-position": "inside",
+    "caption-max-width": 200,
+    "caption-color": "#ffffff",
+    "caption-font-size": 20,
+    "caption-font-weight": "bold",
+    "label-position": "inside",
+    "label-display": "pill",
+    "label-color": "#000000",
+    "label-background-color": "#ffffff",
+    "label-border-color": "#000000",
+    "label-border-width": 2,
+    "label-font-size": 16,
+    "label-padding": 5,
+    "label-margin": 4,
+    "directionality": "directed",
+    "detail-position": "inline",
+    "detail-orientation": "parallel",
+    "arrow-width": 3,
+    "arrow-color": "#555555",
+    "margin-start": 5,
+    "margin-end": 5,
+    "margin-peer": 36,
+    "attachment-start": "normal",
+    "attachment-end": "normal",
+    "relationship-icon-image": "",
+    "type-color": "#222222",
+    "type-background-color": "#ffffff",
+    "type-border-color": "#000000",
+    "type-border-width": 0,
+    "type-font-size": 14,
+    "type-padding": 4,
+    "property-position": "outside",
+    "property-alignment": "colon",
+    "property-color": "#333333",
+    "property-font-size": 12,
+    "property-font-weight": "normal"
+  },
+  "nodes": [
+    {
+      "id": "n0",
+      "position": {
+        "x": -340,
+        "y": 40
+      },
+      "caption": "Artist (A)",
+      "labels": [],
+      "properties": {
+        "id": "UUID",
+        "name": "String"
+      },
+      "style": {
+        "node-color": "#3b82f6",
+        "border-color": "#1d4ed8",
+        "outside-position": "west"
+      }
+    },
+    {
+      "id": "n1",
+      "position": {
+        "x": 340,
+        "y": 40
+      },
+      "caption": "Artist (B)",
+      "labels": [],
+      "properties": {
+        "id": "UUID",
+        "name": "String"
+      },
+      "style": {
+        "node-color": "#3b82f6",
+        "border-color": "#1d4ed8",
+        "outside-position": "east"
+      }
+    },
+    {
+      "id": "n2",
+      "position": {
+        "x": 340,
+        "y": -230
+      },
+      "caption": "Work",
+      "labels": [],
+      "properties": {
+        "id": "UUID",
+        "title": "String"
+      },
+      "style": {
+        "node-color": "#22c55e",
+        "border-color": "#15803d",
+        "radius": 48,
+        "outside-position": "east"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "r0",
+      "fromId": "n0",
+      "toId": "n1",
+      "type": "INF_HAS_MUSICAL_CONNECTION_TO",
+      "properties": {
+        "simétrica": "A.id < B.id",
+        "subtypes": "String[]",
+        "start_date": "Date"
+      },
+      "style": {
+        "arrow-color": "#33a02c",
+        "type-color": "#33a02c"
+      }
+    },
+    {
+      "id": "r1",
+      "fromId": "n0",
+      "toId": "n1",
+      "type": "INF_HAS_PERSONAL_CONNECTION_TO",
+      "properties": {
+        "simétrica": "A.id < B.id",
+        "subtypes": "String[]",
+        "start_date": "Date"
+      },
+      "style": {
+        "arrow-color": "#1f78b4",
+        "type-color": "#1f78b4"
+      }
+    },
+    {
+      "id": "r2",
+      "fromId": "n0",
+      "toId": "n1",
+      "type": "INF_COLLABORATED_WITH",
+      "properties": {
+        "simétrica": "A.id < B.id",
+        "collaboration_recordings": "JSON",
+        "start_date": "Date"
+      },
+      "style": {
+        "arrow-color": "#e31a1c",
+        "type-color": "#e31a1c"
+      }
+    },
+    {
+      "id": "r3",
+      "fromId": "n0",
+      "toId": "n1",
+      "type": "INF_COVERED",
+      "properties": {
+        "covered_songs": "JSON",
+        "is_tribute_band": "Boolean",
+        "start_date": "Date"
+      },
+      "style": {
+        "arrow-color": "#ff7f00",
+        "type-color": "#ff7f00"
+      }
+    },
+    {
+      "id": "r4",
+      "fromId": "n0",
+      "toId": "n1",
+      "type": "INF_PRODUCED",
+      "properties": {
+        "produced_recordings": "JSON",
+        "start_date": "Date"
+      },
+      "style": {
+        "arrow-color": "#6a3d9a",
+        "type-color": "#6a3d9a"
+      }
+    },
+    {
+      "id": "r5",
+      "fromId": "n0",
+      "toId": "n1",
+      "type": "INF_SAMPLED",
+      "properties": {
+        "sampled_recordings": "JSON",
+        "start_date": "Date"
+      },
+      "style": {
+        "arrow-color": "#b15928",
+        "type-color": "#b15928"
+      }
+    },
+    {
+      "id": "r6",
+      "fromId": "n2",
+      "toId": "n1",
+      "type": "INF_ORIGINAL_ARTIST",
+      "properties": {
+        "auxiliar": "usada para INF_COVERED",
+        "recording_id": "UUID",
+        "start_date": "Date"
+      },
+      "style": {
+        "arrow-color": "#64748b",
+        "type-color": "#64748b"
+      }
+    }
+  ]
+}
