@@ -1003,6 +1003,91 @@ perder o contexto global da rede (@fig:hover-destaque).
 
 == Ferramentas interativas
 
+Por se tratar de uma rede com milhões de artistas, com alguns podendo ter até milhares de
+conexões, carregar todo o grafo de uma única vez seria inviável tanto computacionalmente 
+quanto cognitivamente para o usuário. Por isso, a exploração na ferramenta ocorre de maneira
+progressiva e orientada às ações do usuário, combinando: busca textual, expansão sob demanda,
+inspeção detalhada, filtros dinâmicos e cálculo de caminhos mínimos.
+
+O ponto de entrada da plataforma é um modal inicial de busca, que o usuário deve utilizar
+para selecionar o primeiro artista ou banda a ser expandido. Esta mesma barra de busca (que
+consome o _endpoint_ `/artist/search` do _backend_) sempre fica acessível no topo da tela,
+e permite que artistas não exibidos na tela sejam expandidos. Além do nome do artista, a
+lista suspensa exibe o campo de desambiguação (_disambiguation_) do MusicBrainz, facilitando
+a distinção entre artistas homônimos e evitando que um artista que não é de interesse seja
+escolhido por engano (@fig:modal-busca).
+
+#figure(
+  align(center + horizon)[
+    #image("modal_search.png", width: 40%)
+  ],
+  caption: [Modal exibido ao abrir a ferramenta. A mesma barra sempre é acessível no topo da interface de usuário.]
+) <fig:modal-busca>
+
+A partir da tela principal, a exploração expande-se diretamente sobre o grafo. Clicar em 
+qualquer nó dispara uma nova interação de expansão de forma assíncrona, com sinais visuais 
+do carregamento: uma animação pulsante na borda do nó é exibida enquanto a API é consultada 
+e, após o término da consulta, a câmera suavemente se desloca para focar no artista expandido. 
+O usuário também pode manipular diretamente a disposição dos nós arrastando-os individualmente
+(_drag_) e ajustando o nível de aproximação (_zoom_ e _pan_), tanto pelo _scroll_ do mouse 
+quanto pelos botões de controle no canto inferior direito.
+
+Todas as interações realizadas (sejam de expansão de artista ou de menor caminho) são 
+registradas e exibidas no painel inferior da interface (Artistas expandidos). O painel destaca
+a interação selecionada no momento (isto é, a que define a legenda de cores e o _tooltip_ do
+grafo), e permite a seleção de novas interações, com deslocamento do foco da câmera para 
+a nova interação selecionada. O botão de fechamento em cada item desfaz aquela interação
+específica, removendo do grafo apenas os nós e arestas que não são mais referenciados por 
+nenhuma outra interação ativa.
+
+Para permitir a inspeção dos detalhes subjacentes às conexões sem poluir o grafo com 
+excesso de texto, é possível posicionar o cursor sobre qualquer nó para exibir um 
+_tooltip_ próximo ao elemento (como ilustrado na @fig:hover-destaque). O _tooltip_ apresenta 
+um link direto para a página do artista no MusicBrainz, um botão de ação para traçar 
+caminhos mínimos a partir daquele nó e o detalhamento completo das relações sob a 
+interação selecionada: quais são os subtipos de vínculos musicais e pessoais, quais foram 
+as gravações em colaboração, obras regravadas, produções e pares de _sample_. Cada um 
+desses itens listados é exibido como um link clicável para o respectivo registro no 
+MusicBrainz, facilitando o aprofundamento da pesquisa diretamente na base original.
+
+Para controlar a densidade visual da rede e permitir a exploração apenas de relacionamentos
+de interesse, a interface oferece dois mecanismos de filtragem que atuam em conjunto 
+(@fig:filtros):
+
+- *Filtro de arestas integrado à legenda*: localizado no canto superior esquerdo, permite 
+  ativar ou desativar individualmente cada tipo de relacionamento, incluindo o controle
+  individual de cada direção em relacionamentos assimétricos (`COVERED`, `PRODUCED` e 
+  `SAMPLED`). Nós que deixam de possuir arestas visíveis são ocultados automaticamente, 
+  respeitando as regras de permanência definidas pelas interações ativas (nós de caminhos
+  e nós expandidos nunca são ocultados pelos filtros);
+- *Filtro temporal*: posicionado logo abaixo da legenda, disponibiliza um controle deslizante de
+  ano de corte e uma opção para ocultar arestas sem data registrada. Esse controle permite
+  acompanhar a evolução histórica das conexões de um artista ao longo das décadas.
+
+#figure(
+  align(center + horizon)[
+    #image("aux_filters.png", width: 90%)
+  ],
+  caption: [Aplicação dos filtros de tipo de relacionamento e de ano de corte sobre a visualização, reduzindo a densidade da rede para destacar conexões de interesse.]
+) <fig:filtros>
+
+Por fim, a ferramenta permite investigar conexões indiretas entre artistas distantes por meio da
+busca de caminho mais curto. A funcionalidade é acionada diretamente pelo botão _"Traçar caminho
+mais curto"_ no _tooltip_ de qualquer nó, abrindo um modal para a seleção do artista de destino
+(semelhante ao de busca de artistas para expansão). Uma vez obtido o resultado do _backend_, o
+caminho é adicionado como uma nova interação, com seus nós e arestas protegidos contra ocultação 
+por filtros. Sob a perspectiva dessa interação, o artista de origem recebe destaque próprio, cada 
+nó subsequente é colorido conforme sua relação com o passo anterior e seu _tooltip_ indica a posição
+na sequência (_"Passo X de Y"_), permitindo verificar de forma transparente como dois artistas
+aparentemente distantes se conectam na indústria musical (@fig:menor-caminho).
+
+#figure(
+  align(center + horizon)[
+    #image("graph_bfs.png", width: 90%)
+  ],
+  caption: [Exemplo de busca de caminho mínimo entre Paul McCartney e Tim Maia no _MusicBrainz Network Viewer_, exibindo a cadeia de artistas e relacionamentos que os conectam.]
+) <fig:menor-caminho>
+
 = Conclusão
 
 #pagebreak()
