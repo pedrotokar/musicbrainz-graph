@@ -4,6 +4,8 @@ Aplicação web interativa desenvolvida como Trabalho de Conclusão de Curso (FG
 
 📄 **[Acessar o documento do TCC (PDF)](./text/main.pdf)**
 
+🌐 **[Acessar a demonstração online](https://mb-network.northcentralus.cloudapp.azure.com/)**
+
 ## Estrutura do repositório
 
 - `neo4j-populate/` — scripts de leitura em *streaming* dos *dumps* do MusicBrainz (`mbdump_parser_to_neo4j.py`) e pós-processamento/materialização das relações inferidas (`graph_post_processing.py` e `postprocess/*.cypher`).
