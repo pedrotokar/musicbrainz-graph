@@ -35,7 +35,7 @@ npm install
 
 ### 2. Popular o banco de dados *(necessário apenas na primeira vez)*
 
-1. Baixe os *dumps* JSON do MusicBrainz (`artist.tar.xz`, `work.tar.xz`, `release-group.tar.xz`, `release.tar.xz` e `recording.tar.xz`) e coloque-os em `neo4j-populate/dumps/`.
+1. Baixe os [*dumps* JSON do MusicBrainz](https://metabrainz.org/datasets/postgres-dumps#musicbrainz-json) (`artist.tar.xz`, `work.tar.xz`, `release-group.tar.xz`, `release.tar.xz` e `recording.tar.xz`) e coloque-os em `neo4j-populate/dumps/`.
 2. Suba o container do Neo4j a partir de `neo4j-populate/`:
    ```bash
    cd neo4j-populate

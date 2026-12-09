@@ -1,3 +1,5 @@
 api-test.py
 *.log
 __pycache__/
+text/Template/
+neo4j-populate/*.csv
