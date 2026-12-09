@@ -1,0 +1,11 @@
+# Copie este arquivo para terraform.tfvars e ajuste o dns_label (precisa ser único na região).
+
+dns_label = "musicbrainz-graph-pedro"
+location  = "eastus"
+
+# Standard_B2s (2 vCPU, 4 GB RAM) ~US$ 30/mês | Standard_B2ms (2 vCPU, 8 GB RAM) ~US$ 60/mês
+vm_size         = "Standard_B2s"
+os_disk_size_gb = 64
+
+# Caminho para sua chave pública SSH (gere com: ssh-keygen -t ed25519)
+ssh_public_key_path = "~/.ssh/id_ed25519.pub"

@@ -1,5 +1,5 @@
 import type { GenericAPIResponse, PathAPIResponse, SearchResult } from '$lib/types';
-export const URL_API = "http://127.0.0.1:8000";
+export const URL_API = import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000";
 
 export async function performArtistSearch(query: string, controller: AbortController): Promise<SearchResult[]> {
     const params = new URLSearchParams({ q: query });

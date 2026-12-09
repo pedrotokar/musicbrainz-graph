@@ -2,6 +2,7 @@ from .types import GraphResponse, PathResponse
 from .utils import normalize_edge, normalize_node
 
 import asyncio
+import os
 import time
 from contextlib import asynccontextmanager
 
@@ -11,9 +12,12 @@ from neo4j import AsyncGraphDatabase, AsyncResult
 from neo4j.exceptions import ServiceUnavailable
 
 
-URI = "neo4j://localhost"
-AUTH = ("neo4j", "neo4j")
-DATABASE_NAME = "neo4j"
+URI = os.getenv("NEO4J_URI", "neo4j://localhost")
+AUTH = (
+    os.getenv("NEO4J_USER", "neo4j"),
+    os.getenv("NEO4J_PASSWORD", "neo4j"),
+)
+DATABASE_NAME = os.getenv("NEO4J_DATABASE", "neo4j")
 
 with open("app/queries/adjacent_artists.cypher", "r") as f:
     adjacent_artists_query = f.read()

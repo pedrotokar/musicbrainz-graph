@@ -3,3 +3,9 @@ api-test.py
 __pycache__/
 text/Template/
 neo4j-populate/*.csv
+deploy/.env
+deploy/terraform/.terraform/
+deploy/terraform/*.tfstate
+deploy/terraform/*.tfstate.*
+deploy/terraform/terraform.tfvars
+deploy/terraform/.terraform.lock.hcl
