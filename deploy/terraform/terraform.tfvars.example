@@ -1,11 +1,15 @@
-# Copie este arquivo para terraform.tfvars e ajuste o dns_label (precisa ser único na região).
+# Copie este arquivo para terraform.tfvars e ajuste os valores abaixo.
 
-dns_label = "musicbrainz-graph-pedro"
-location  = "eastus"
+# ID da sua assinatura Azure (rode: az account show --query id -o tsv)
+subscription_id = "00000000-0000-0000-0000-000000000000"
 
-# Standard_B2s (2 vCPU, 4 GB RAM) ~US$ 30/mês | Standard_B2ms (2 vCPU, 8 GB RAM) ~US$ 60/mês
-vm_size         = "Standard_B2s"
+dns_label           = "musicbrainz-graph-pedro"
+location            = "northcentralus"
+resource_group_name = "musicbrainz-us-rg"
+
+# Standard_B2als_v2 (2 vCPU, 4 GB RAM) ~US$ 27/mês em northcentralus
+vm_size         = "Standard_B2als_v2"
 os_disk_size_gb = 64
 
-# Caminho para sua chave pública SSH (gere com: ssh-keygen -t ed25519)
-ssh_public_key_path = "~/.ssh/id_ed25519.pub"
+# Caminho para sua chave pública SSH RSA (gere com: ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa_azure)
+ssh_public_key_path = "~/.ssh/id_rsa_azure.pub"

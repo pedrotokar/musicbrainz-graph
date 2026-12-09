@@ -15,7 +15,7 @@ Infraestrutura completa para hospedar **front-end (Svelte estático) + back-end 
 - Conta **Azure for Students** ativa
 - [Azure CLI (`az`)](https://learn.microsoft.com/pt-br/cli/azure/install-azure-cli)
 - [Terraform](https://developer.hashicorp.com/terraform/install) (`>= 1.5`)
-- Chave SSH local (se não tiver: `ssh-keygen -t ed25519`)
+- Chave SSH RSA local (a Azure só aceita RSA: `ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa_azure`)
 
 ---
 

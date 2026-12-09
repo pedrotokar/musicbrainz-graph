@@ -1,3 +1,9 @@
+variable "subscription_id" {
+  description = "ID da assinatura Azure (veja com: az account show --query id -o tsv). Opcional se ARM_SUBSCRIPTION_ID estiver definida."
+  type        = string
+  default     = null
+}
+
 variable "location" {
   description = "Região da Azure onde os recursos serão criados (ex: eastus, eastus2, brazilsouth)."
   type        = string
@@ -40,7 +46,7 @@ variable "admin_username" {
 }
 
 variable "ssh_public_key_path" {
-  description = "Caminho local para a chave pública SSH."
+  description = "Caminho local para a chave pública SSH (Azure aceita apenas chaves RSA)."
   type        = string
-  default     = "~/.ssh/id_ed25519.pub"
+  default     = "~/.ssh/id_rsa_azure.pub"
 }
